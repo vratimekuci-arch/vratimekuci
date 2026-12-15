@@ -1,0 +1,97 @@
+# Vrati Me Kući — vodič za AI agenta (Antigravity / bilo koji kodni asistent)
+
+Čitaj ovo pre bilo kakve izmene. Vlasnik projekta (Đorđe) komunicira na **srpskom** — odgovaraj na srpskom, ali kod i imena promenljivih ostaju na engleskom/postojećem stilu. Komentari u kodu su na srpskom, drži taj stil.
+
+## Šta je projekat
+Web sajt koji prodaje **3D štampane privesak sa QR kodom za ljubimce**. Kupac popuni formu (podaci o ljubimcu + adresa za dostavu), vlasnik sajta (admin) vidi narudžbinu, preuzme QR kod, odštampa privezak i pošalje ga. Kad neko pronađe ljubimca i skenira QR, otvara se javna stranica `/p/[slug]` sa kontaktom vlasnika. Plaćanje je **isključivo pouzećem** (nema online plaćanja, nema kartica).
+
+## Stack
+- **Next.js 14** (App Router, JavaScript — NE TypeScript), React 18
+- **Supabase** (Postgres + Auth), paketi `@supabase/supabase-js` i `@supabase/ssr`
+- **Vercel** hosting, **GitHub** repo (deploy je automatski na svaki commit)
+- `qrcode` (generisanje SVG QR-a), `lucide-react` (ikone)
+- **Resend** (mejl obaveštenja, preko običnog `fetch`, bez paketa)
+- Bez Tailwind-a: stilovi su u `app/globals.css`. Alias `@/` = koren projekta (`jsconfig.json`).
+- Nema testova ni lint konfiguracije. Provera: `npm run build`.
+
+## Pokretanje lokalno
+```
+npm install
+cp .env.local.example .env.local   # upiši prave vrednosti
+npm run dev                         # http://localhost:3000
+```
+
+## Environment promenljive (Vercel → Settings → Environment Variables; lokalno `.env.local`)
+| Ime | Namena |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon/publishable ključ (sme u browser) |
+| `SUPABASE_SERVICE_ROLE_KEY` | **tajni** ključ, pun pristup bazi, SAMO na serveru |
+| `ADMIN_EMAILS` | mejlovi (odvojeni zarezom) kojima je dozvoljen `/admin` |
+| `NEXT_PUBLIC_SITE_URL` | `https://vratimekuci.com` (sitemap, QR, meta) |
+| `RESEND_API_KEY`, `NOTIFY_FROM` | opciono: mejl obaveštenja o skeniranju |
+| `ADMIN_NOTIFY_EMAIL` | opciono: skrivena kopija svakog obaveštenja adminu |
+
+Nakon promene env promenljive u Vercelu obavezan je **Redeploy**. Bez Supabase promenljivih narudžbina puca sa 500.
+
+## Struktura
+```
+app/
+  layout.js                 root layout (LanguageProvider)
+  (site)/                   marketinške stranice, dele <Nav/> + <Footer/>
+    page.js + HomeClient.js   početna
+    naruci/OrderClient.js     FORMA ZA NARUDŽBINU (najvažnija stranica, veliki client component)
+    kako-radi, galerija, faq, kontakt, privacy, terms
+  admin/                    panel: page.js (lista narudžbina), login/, logout/, StatusSelect, CopyButton
+  p/[slug]/page.js          JAVNA stranica koja se otvara skeniranjem QR-a (slug "demo" je trajni demo, ne ide u bazu)
+  api/
+    create-order/route.js   POST: validira, upisuje pets + owner_addresses + orders
+    orders/[id]/status/     PATCH: admin menja status narudžbine
+    qr/[slug]/route.js      GET: SVG QR (samo admin)
+    scan/ping/route.js      POST: beleži skeniranje (scan_events) + mejl vlasniku (max 1 na 10 min)
+    scan/location/route.js  POST: nalazač dobrovoljno šalje GPS → upis + mejl sa Google Maps linkom
+components/                 UI komponente (ShareLocation.js = dugme za slanje lokacije nalazača)
+lib/
+  config.js                 CENE (REGULAR_PRICE, PROMO_PRICE, SHIPPING), CONTACT_EMAIL — menjaj ovde
+  i18n.js                   SVI tekstovi, 5 jezika (sr, en, ru, zh, de) + LanguageProvider/useT
+  validators.js             lettersOnly/digitsOnly/decimalOnly, isValidEmail, suggestEmail
+  countries.js              pozivni brojevi
+  notify.js                 sendEmail (Resend), mapsLink, belgradeTime
+  slug.js                   generisanje slug-a za /p/[slug]
+  supabase-admin.js         service-role klijent + isAdminEmail()
+  supabase-server.js / supabase-browser.js   klijenti sa cookie sesijom
+middleware.js               štiti /admin* (osim /admin/login): mora prijava + email u ADMIN_EMAILS
+supabase_schema.sql         kompletna šema, idempotentna
+fix-schema-cache.sql        samo "notify pgrst, 'reload schema';" + kolone, za grešku "schema cache"
+```
+
+## Tok podataka
+1. **Narudžbina:** `OrderClient` → `POST /api/create-order` → server (service role) upisuje `pets` (javni profil, `slug`), `owner_addresses` (privatna adresa), `orders` (status, cena; `total` je generisana kolona = price + shipping).
+2. **Admin:** `/admin` čita `orders → pets → owner_addresses` + `scan_events`, menja status, preuzima QR (`/api/qr/[slug]`).
+3. **Skeniranje:** `/p/[slug]` (server komponenta, javna) prikazuje samo ono što vlasnik dozvoljava (`show_phone1`, `show_phone2`, `show_notes`, `show_address_public`, `page_mode`). Pri otvaranju klijent zove `/api/scan/ping`; ako je vlasnik uključio `notify_scan`, stiže mejl na `notify_email`. Nalazač može dugmetom da pošalje GPS → `/api/scan/location`.
+
+## Baza (Supabase)
+Tabele: `pets`, `owner_addresses`, `orders`, `scan_events`. RLS je uključen na svima:
+- `pets`: javno čitanje, vlasnik menja/pravi svoje.
+- `owner_addresses`, `orders`, `scan_events`: **nema javnih policy-ja** — pristup ISKLJUČIVO preko service role na serveru. Nikad ih ne čitaj iz browsera i nikad ne izlaži service role ključ.
+- Pravilo za šemu: **svaka izmena = novi `alter table ... add column if not exists` na kraj `supabase_schema.sql`** (idempotentno, sme se pokretati više puta), pa `notify pgrst, 'reload schema';`. Vlasnik pokreće ceo fajl u Supabase SQL Editor-u.
+
+## Konvencije (poštuj)
+- **Svaki novi tekst vidljiv korisniku ide u `lib/i18n.js` za SVIH 5 jezika** (sr, en, ru, zh, de). Nikad hardkodovan tekst u JSX-u.
+- Cene i kontakt email se menjaju samo u `lib/config.js`.
+- Validacija je **dvostruka**: u `OrderClient.js` (UX) i u `app/api/create-order/route.js` (bezbednost). Menjaš jedno → promeni i drugo.
+- Telefoni: država (`+381`) i broj se čuvaju odvojeno u formi; samo cifre (`digitsOnly`).
+- Privatni podaci (adresa kupca, `owner_addresses`) se nikad ne prikazuju na javnoj stranici osim ako `show_address_public`.
+- Admin rute moraju da provere prijavu (middleware + `isAdminEmail`); API rute za admina ponovo proveravaju sesiju.
+- Greške API ruta vraćaju JSON `{ error: "..." }` (create-order ima try/catch koji garantuje JSON).
+- Ne dodavati nove zavisnosti bez potrebe; vlasnik ubacuje kod preko GitHub upload-a u browseru, pa projekat mora da ostane jednostavan i da prolazi `npm run build`.
+
+## Deploy
+Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vrati-me-kuci`) → Vercel sam pravi deploy. Posle izmene SQL-a ručno pokrenuti `supabase_schema.sql`. Posle izmene env promenljivih: Redeploy.
+
+## Poznato / ideje za dalje
+- Mejl obaveštenje sa lokacijom nema ograničenje učestalosti (ping ima 1 na 10 min) — može se dodati.
+- Mejl pri narudžbini se ne potvrđuje probnim mejlom (samo stroga provera formata + predlog za greške u kucanju).
+- SMS/Viber obaveštenja su namerno odbačena (plaća se po poruci); ostaje samo mejl.
+- Resend traži potvrđen domen `vratimekuci.com` (DNS zapisi) da bi mejlovi stizali.
+- GPS nalazača se ne može uzeti automatski: pregledač traži dozvolu i nalazač mora sam da pritisne dugme.

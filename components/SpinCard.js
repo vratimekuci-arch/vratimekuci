@@ -1,7 +1,9 @@
 "use client";
 import React, { useState, useRef } from "react";
+import { useI18n } from "@/lib/i18n";
 
 export default function SpinCard({ src, caption }) {
+  const { t } = useI18n();
   const ref = useRef(null);
   const REST = { x: -4, y: 6 };
   const [tilt, setTilt] = useState(REST);
@@ -55,7 +57,7 @@ export default function SpinCard({ src, caption }) {
           draggable={false}
         />
       </div>
-      <p className="spinCardHint">↔ prevuci ili pređi mišem da okreneš</p>
+      <p className="spinCardHint">{t.spinHint}</p>
       <p className="spinCardCaption">{caption}</p>
     </div>
   );

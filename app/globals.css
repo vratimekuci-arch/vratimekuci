@@ -653,3 +653,127 @@ input.invalid{ border-color:var(--rust); background:rgba(214,85,60,.08); }
 .tag{ background:linear-gradient(155deg, #ffe680, var(--accent) 55%, #d9a900); color:#0d0d0d; }
 .ring{ border-color:var(--accent); }
 .tag .qrbox{ background:#fff; }
+
+/* ===================================================================
+   v4 — vidljiv redizajn: lepljiva navigacija, koraci, galerija u redu,
+   kartice za pitanja i kontakt, veliki završni poziv, animacije
+   =================================================================== */
+
+/* Navigacija ostaje na vrhu dok se skroluje, sa zamućenom pozadinom */
+.nav{ position:sticky; top:0; z-index:40; background:rgba(16,20,19,.78); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); padding:10px 28px; }
+.brandlogo{ height:52px; border-radius:12px; }
+.navtab{ border-radius:999px; padding:8px 14px; transition:color .15s, background .15s; }
+.navtab.active{ color:#0d0d0d; background:var(--accent); }
+.navorder{ border-radius:999px; padding:10px 20px; box-shadow:0 6px 18px rgba(255,210,31,.25); transition:transform .15s; }
+.navorder:hover{ transform:translateY(-1px); }
+.navlangselect{ border-radius:999px; }
+.sectionAnchor{ scroll-margin-top:110px; }
+
+/* Hero: malo više vazduha, napomena ispod dugmeta */
+.hero{ padding-top:64px; }
+.herosub{ font-size:19px; }
+.herocta{ margin:4px 0 26px; }
+.heroctaNote{ font-size:13px; color:rgba(243,238,226,.6); }
+.heroctaNote::before{ content:"✓ "; color:var(--accent); font-weight:700; }
+.prodA{ animation:floatA 7s ease-in-out infinite; }
+.prodB{ animation:floatB 6s ease-in-out infinite; }
+@keyframes floatA{ 0%,100%{ transform:rotate(-6deg) translateY(0); } 50%{ transform:rotate(-4deg) translateY(-12px); } }
+@keyframes floatB{ 0%,100%{ transform:rotate(7deg) translateY(0); } 50%{ transform:rotate(9deg) translateY(-8px); } }
+
+/* Zajednički naslovi sekcija — centrirani */
+.pagesection{ text-align:center; padding-bottom:28px; }
+.pagesection h1::after{ margin-left:auto; margin-right:auto; }
+.sectionhead{ text-align:center; max-width:760px; margin:0 auto 40px; }
+.sectioneyebrow{ display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+.sectionhead h2{ font-family:'Fraunces',serif; font-size:clamp(28px,4vw,44px); line-height:1.1; letter-spacing:-.02em; margin:0; }
+.panel{ border-radius:22px; background:linear-gradient(180deg, var(--panel), #141a18); }
+
+/* Tri koraka */
+.steps{ max-width:1200px; margin:0 auto; padding:88px 28px 64px; }
+.stepsgrid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; position:relative; }
+.stepsgrid::before{ content:""; position:absolute; top:62px; left:16%; right:16%; border-top:2px dashed rgba(255,210,31,.35); z-index:0; }
+.stepcard{ position:relative; z-index:1; background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:30px 26px 28px; overflow:hidden; transition:transform .2s, border-color .2s; }
+.stepcard:hover{ transform:translateY(-4px); border-color:rgba(255,210,31,.5); }
+.stepnum{ position:absolute; top:10px; right:18px; font-family:'Fraunces',serif; font-weight:700; font-size:64px; line-height:1; color:rgba(255,210,31,.09); }
+.stepicon{ width:64px; height:64px; border-radius:18px; background:var(--accent); color:#0d0d0d; display:flex; align-items:center; justify-content:center; margin-bottom:20px; box-shadow:0 10px 24px rgba(255,210,31,.25); }
+.stepcard h3{ font-family:'Fraunces',serif; font-size:21px; margin:0 0 8px; }
+.stepcard p{ margin:0; font-size:14.5px; line-height:1.6; color:rgba(243,238,226,.7); }
+
+/* Cena kao istaknuta traka */
+.priceHook{ border-radius:22px; max-width:1144px; margin:0 auto 32px; border:1px solid rgba(255,210,31,.3); background:linear-gradient(100deg, rgba(255,210,31,.16), rgba(255,210,31,.03) 60%); }
+.priceHook h2{ color:var(--accent); }
+.trustsection{ padding-bottom:24px; }
+.factcard{ border-radius:18px; padding:22px; }
+.factcard h3{ color:var(--paper); }
+
+/* Galerija: četiri opcije u jednom redu na računaru */
+@media(min-width:900px){ .spinGrid{ grid-template-columns:repeat(4,1fr); gap:18px; } }
+.spinCard{ border-radius:18px; background:radial-gradient(circle at 50% 40%, #26302d, #121715 70%); transition:border-color .2s; }
+.spinCard:hover{ border-color:rgba(255,210,31,.45); }
+.spinCardCaption{ font-weight:600; color:var(--paper); }
+
+/* Pitanja kao kartice */
+.faq{ gap:10px; }
+.faqitem{ border:1px solid var(--line); border-radius:14px; background:var(--panel2); transition:border-color .2s; }
+.faqitem.open, .faqitem:hover{ border-color:rgba(255,210,31,.45); }
+.faqq{ padding:18px 20px; font-size:15.5px; }
+.faqchevron{ width:28px; height:28px; border-radius:50%; background:rgba(255,210,31,.12); color:var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-left:12px; }
+.faqitem.open .faqchevron{ background:var(--accent); color:#0d0d0d; }
+.faqa{ padding:0 20px 20px; font-size:14.5px; }
+.faqcontact{ text-align:center; margin-top:18px; }
+
+/* Kontakt kartica */
+.contactcard{ display:flex; gap:22px; align-items:flex-start; }
+.contacticon{ flex-shrink:0; width:60px; height:60px; border-radius:18px; background:rgba(255,210,31,.12); color:var(--accent); display:flex; align-items:center; justify-content:center; }
+.contactintro{ margin:0 0 16px; color:rgba(243,238,226,.78); line-height:1.7; font-size:15.5px; }
+.contactmail{ display:inline-block; font-family:'Fraunces',serif; font-size:clamp(20px,3vw,28px); font-weight:700; color:var(--accent); text-decoration:none; border-bottom:2px solid rgba(255,210,31,.35); word-break:break-all; }
+.contactmail:hover{ border-color:var(--accent); }
+.contactreply{ margin:12px 0 0; font-size:13px; color:rgba(243,238,226,.5); }
+
+/* Završni poziv: velika žuta kartica sa proizvodom */
+.finalcta{ position:relative; max-width:1144px; margin:72px auto 64px; border-radius:28px; background:var(--accent); color:#0d0d0d; display:grid; grid-template-columns:1.3fr .7fr; align-items:center; overflow:hidden; padding:56px 56px; }
+.finalcta::before{ content:""; position:absolute; right:-80px; top:-80px; width:380px; height:380px; border-radius:50%; background:rgba(255,255,255,.28); }
+.finalctaText{ position:relative; }
+.finalcta h2{ font-family:'Fraunces',serif; font-size:clamp(30px,4.4vw,52px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px; }
+.finalcta p{ font-size:17px; margin:0 0 26px; color:rgba(13,13,13,.75); max-width:44ch; }
+.finalcta .primary.finalctaBtn{ background:#0d0d0d; color:var(--accent); padding:18px 30px; font-size:17px; border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,.3); }
+.finalcta .madeInSerbia{ margin:18px 0 0; font-size:13px; color:rgba(13,13,13,.6); }
+.finalctaImg{ position:relative; width:100%; max-width:320px; justify-self:center; filter:drop-shadow(0 24px 30px rgba(0,0,0,.35)); transform:rotate(8deg); }
+
+/* Footer */
+.sitefooter{ margin-top:0; }
+.sitefooter p{ color:rgba(243,238,226,.4); }
+
+/* Sekcije se blago pojave pri skrolovanju (samo gde pregledač podržava) */
+@supports (animation-timeline: view()){
+  .reveal{ animation:revealUp linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; }
+  @keyframes revealUp{ from{ opacity:0; transform:translateY(40px); } to{ opacity:1; transform:none; } }
+}
+@media(prefers-reduced-motion:reduce){ .reveal, .prodA, .prodB{ animation:none !important; } }
+
+/* Telefon */
+@media(max-width:820px){
+  .stepsgrid{ grid-template-columns:1fr; }
+  .stepsgrid::before{ display:none; }
+  .finalcta{ grid-template-columns:1fr; padding:40px 26px; margin:48px 14px; text-align:center; }
+  .finalcta p{ margin-left:auto; margin-right:auto; }
+  .finalctaImg{ max-width:180px; margin-top:24px; }
+}
+@media(max-width:640px){
+  .nav{ padding:8px 14px; }
+  .brandlogo{ height:40px; }
+  .steps{ padding:56px 16px 40px; }
+  .stepcard{ padding:22px 20px; display:grid; grid-template-columns:52px 1fr; column-gap:16px; }
+  .stepicon{ width:52px; height:52px; border-radius:14px; margin:0; grid-row:1 / span 2; }
+  .stepcard h3{ font-size:18px; margin-bottom:4px; }
+  .stepnum{ font-size:44px; }
+  .priceHook{ margin:0 14px 24px; }
+  .contactcard{ flex-direction:column; gap:14px; }
+  .finalcta .primary.finalctaBtn{ width:100%; justify-content:center; font-size:16px; }
+  .faqq{ padding:16px; font-size:14.5px; }
+  .faqa{ padding:0 16px 16px; }
+}
+@media(max-width:640px){
+  .nav{ position:static; } /* na telefonu navigacija ima 2 reda — ne sme da zauzima ekran dok se skroluje */
+}
+.stickycta{ background:var(--accent); color:#0d0d0d; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.55); }

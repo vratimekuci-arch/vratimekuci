@@ -1,10 +1,11 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { PROMO_PRICE } from "@/lib/config";
 import TrustBar from "@/components/TrustBar";
+import StepsSection from "@/components/sections/StepsSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import GallerySection from "@/components/sections/GallerySection";
 import FaqSection from "@/components/sections/FaqSection";
@@ -12,26 +13,6 @@ import ContactSection from "@/components/sections/ContactSection";
 
 export default function Home() {
   const { t } = useI18n();
-  const [origin, setOrigin] = useState("");
-  const stageRef = useRef(null);
-  const REST_TILT = { x: -6, y: -8 };
-  const [tilt, setTilt] = useState(REST_TILT);
-
-  useEffect(() => {
-    setOrigin(window.location.origin);
-  }, []);
-
-  const demoUrl = origin ? `${origin}/p/demo` : "";
-
-  function handleMove(e) {
-    const rect = stageRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: py * -12, y: px * 16 });
-  }
-  function handleLeave() {
-    setTilt(REST_TILT);
-  }
 
   return (
     <div>
@@ -41,25 +22,15 @@ export default function Home() {
           <div className="eyebrow">{t.eyebrow}</div>
           <h1 dangerouslySetInnerHTML={{ __html: t.tagline.replace("QR", "<em>QR</em>") }} />
           <p className="herosub">{t.heroSub}</p>
-          <div className="heropoints">
-            {t.heroPoints.map((p, i) => (
-              <div className="heropoint" key={i}>
-                <span className="heropointnum">{i + 1}</span>
-                <div>
-                  <strong>{p.title}:</strong> <span>{p.text}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <Link href="/faq#cip" className="chipHookInline">
-            🐾 <strong>{t.chipHookTitle}</strong> — {t.chipHookText} <span className="chipHookInlineArrow">{t.chipHookCta}</span>
-          </Link>
           <div className="herocta">
             <Link href="/naruci" className="primary" style={{ textDecoration: "none" }}>
               {t.navOrder} <ArrowRight size={16} />
             </Link>
             <span className="heroctaNote">{t.riskFreeNote}</span>
           </div>
+          <Link href="/faq#cip" className="chipHookInline">
+            🐾 <strong>{t.chipHookTitle}</strong> — {t.chipHookText} <span className="chipHookInlineArrow">{t.chipHookCta}</span>
+          </Link>
         </div>
 
         <div className="productstage">
@@ -77,7 +48,9 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="priceHook">
+      <StepsSection />
+
+      <div className="priceHook reveal">
         <h2>{t.priceHookTitle}</h2>
         <p>{t.priceHookText}</p>
       </div>
@@ -90,12 +63,17 @@ export default function Home() {
       <FaqSection />
       <ContactSection />
 
-      <div className="centercta">
-        <Link href="/naruci" className="primary" style={{ display: "inline-flex", textDecoration: "none" }}>
-          {t.navOrder} <ArrowRight size={16} style={{ marginLeft: 6 }} />
-        </Link>
-        <p className="madeInSerbia">🇷🇸 {t.madeInSerbia}</p>
-      </div>
+      <section className="finalcta reveal">
+        <div className="finalctaText">
+          <h2>{t.finalCtaTitle}</h2>
+          <p>{t.finalCtaText}</p>
+          <Link href="/naruci" className="primary finalctaBtn" style={{ textDecoration: "none" }}>
+            {t.navOrder} — {PROMO_PRICE} RSD <ArrowRight size={18} />
+          </Link>
+          <p className="madeInSerbia">🇷🇸 {t.madeInSerbia}</p>
+        </div>
+        <img className="finalctaImg" src="/images/tags/ring-name.png" alt="" aria-hidden="true" />
+      </section>
     </div>
   );
 }

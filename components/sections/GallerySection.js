@@ -6,7 +6,7 @@ import Gallery from "@/components/Gallery";
 export default function GallerySection() {
   const { t } = useI18n();
   return (
-    <section>
+    <section className="reveal">
       <div className="pagesection"><h1>{t.galleryTitle}</h1></div>
       <div className="panel"><Gallery /></div>
     </section>

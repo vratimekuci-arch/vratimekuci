@@ -6,7 +6,7 @@ import Faq from "@/components/Faq";
 export default function FaqSection() {
   const { t } = useI18n();
   return (
-    <section>
+    <section className="reveal">
       <div className="pagesection"><h1>{t.faqTitle}</h1></div>
       <div className="panel"><Faq /></div>
     </section>

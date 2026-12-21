@@ -24,7 +24,7 @@ export default function Faq() {
   return (
     <div className="faq">
       {items.map((item, i) => (
-        <div className="faqitem" key={i} id={item.id} ref={(el) => (refs.current[item.id] = el)}>
+        <div className={`faqitem ${open === i ? "open" : ""}`} key={i} id={item.id} ref={(el) => (refs.current[item.id] = el)}>
           <button className="faqq" onClick={() => setOpen(open === i ? null : i)}>
             <span>{item.q}</span>
             <span className="faqchevron">{open === i ? "−" : "+"}</span>
@@ -59,11 +59,11 @@ export default function Faq() {
                       <h3 className="compareRowTitle">{s.title}</h3>
                       <div className="compareCols">
                         <div className="compareCol compareCol--chip">
-                          <div className="compareColLabel"><Cpu size={14} /> Čip</div>
+                          <div className="compareColLabel"><Cpu size={14} /> {t.compareChipLabel}</div>
                           <p>{s.chip}</p>
                         </div>
                         <div className="compareCol compareCol--qr">
-                          <div className="compareColLabel"><ScanLine size={14} /> QR privezak</div>
+                          <div className="compareColLabel"><ScanLine size={14} /> {t.compareQrLabel}</div>
                           <p>{s.qr}</p>
                         </div>
                       </div>

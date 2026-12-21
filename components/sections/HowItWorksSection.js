@@ -6,7 +6,7 @@ import ScanPreview from "@/components/ScanPreview";
 export default function HowItWorksSection() {
   const { t } = useI18n();
   return (
-    <section>
+    <section className="reveal">
       <div className="pagesection"><h1>{t.navHowItWorks}</h1></div>
       <div className="panel">
         <div className="panelhead"><h2>{t.scanSectionTitle}</h2></div>

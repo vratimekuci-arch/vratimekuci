@@ -10,10 +10,6 @@ import GallerySection from "@/components/sections/GallerySection";
 import FaqSection from "@/components/sections/FaqSection";
 import ContactSection from "@/components/sections/ContactSection";
 
-function qrPngUrl(data, size = 230) {
-  return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=8&data=${encodeURIComponent(data)}`;
-}
-
 export default function Home() {
   const { t } = useI18n();
   const [origin, setOrigin] = useState("");

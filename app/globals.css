@@ -646,3 +646,10 @@ h1 em{ color:var(--accent); font-style:italic; }
 @media(max-width:820px){ .productstage{ min-height:320px; } .pricesticker{ width:80px; height:80px; font-size:22px; } }
 @media(prefers-reduced-motion:reduce){ .marqueetrack{ animation:none; } }
 .navorder{ background:var(--accent); color:#0d0d0d; }
+
+/* ===== v3: skenirana stranica, forma, privezak u boji proizvoda ===== */
+.callbtnGhost{ background:transparent; color:var(--ink); border:1.5px solid rgba(16,20,19,.25); }
+input.invalid{ border-color:var(--rust); background:rgba(214,85,60,.08); }
+.tag{ background:linear-gradient(155deg, #ffe680, var(--accent) 55%, #d9a900); color:#0d0d0d; }
+.ring{ border-color:var(--accent); }
+.tag .qrbox{ background:#fff; }

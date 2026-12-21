@@ -1,11 +1,13 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 // Prikazuje se na skeniranoj stranici SAMO ako je vlasnik uključio obaveštenja.
 // 1) Čim se stranica otvori, javlja serveru da je skenirano (vlasnik dobija mejl).
 // 2) Nudi dugme "Pošalji lokaciju" — GPS se čita tek kad osoba pritisne dugme i dozvoli
 //    to u svom telefonu (browser to uvek traži; ne može se uzeti bez dozvole).
 export default function ShareLocation({ scanId, offerLocation }) {
+  const { t } = useI18n();
   const [state, setState] = useState("idle"); // idle | asking | sent | denied | error
   const pinged = useRef(false);
 
@@ -51,18 +53,17 @@ export default function ShareLocation({ scanId, offerLocation }) {
   return (
     <div className="shareLoc">
       {state === "sent" ? (
-        <p className="shareLocOk">✓ Lokacija je poslata vlasniku. Hvala što pomažeš!</p>
+        <p className="shareLocOk">{t.locSent}</p>
       ) : (
         <>
           <p className="shareLocText">
-            <strong>Pomozi da ljubimac stigne kući.</strong> Pošalji vlasniku svoju trenutnu lokaciju.
-            Telefon će te pitati za dozvolu — lokacija ide samo vlasniku.
+            <strong>{t.locStrong}</strong> {t.locText}
           </p>
           <button type="button" className="shareLocBtn" onClick={share} disabled={state === "asking"}>
-            {state === "asking" ? "Određujem lokaciju…" : "📍 Pošalji lokaciju vlasniku"}
+            {state === "asking" ? t.locAsking : t.locBtn}
           </button>
-          {state === "denied" && <p className="shareLocErr">Nema problema — lokacija nije poslata. Možeš da pozoveš vlasnika dugmetom iznad.</p>}
-          {state === "error" && <p className="shareLocErr">Nije uspelo da se odredi ili pošalje lokacija. Pokušaj ponovo ili pozovi vlasnika.</p>}
+          {state === "denied" && <p className="shareLocErr">{t.locDenied}</p>}
+          {state === "error" && <p className="shareLocErr">{t.locError}</p>}
         </>
       )}
     </div>

@@ -7,10 +7,8 @@ import CollarGuide from "@/components/CollarGuide";
 import { makeSlug } from "@/lib/slug";
 import { REGULAR_PRICE, PROMO_PRICE, CONTACT_EMAIL } from "@/lib/config";
 import TagIcon from "@/components/TagIcon";
+import QrImg from "@/components/QrImg";
 
-function qrPngUrl(data, size = 260) {
-  return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=8&data=${encodeURIComponent(data)}`;
-}
 
 const empty = {
   petName: "", ownerName: "",
@@ -36,6 +34,7 @@ export default function OrderPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [origin, setOrigin] = useState("");
+  const [tried, setTried] = useState(false); // posle prvog klika na "Poruči" obeleži prazna obavezna polja
 
   // Generišemo slug ODMAH kad se stranica učita — isti taj kod ostaje
   // do kraja, tako da je QR koji korisnik vidi tačno onaj koji se štampa.
@@ -58,7 +57,20 @@ export default function OrderPage() {
 
   const liveUrl = origin && slug ? `${origin}/p/${slug}` : "";
 
+  // Crven okvir samo za obavezna polja koja su ostala prazna posle pokušaja slanja.
+  const miss = (key) => (tried && !form[key].trim() ? "invalid" : undefined);
+
   async function submit() {
+    if (!canSubmit) {
+      setTried(true);
+      // sačekaj da se obeleže polja, pa skroluj do prvog problema
+      requestAnimationFrame(() => {
+        const el = document.querySelector(".invalid, .slotNeed");
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (el?.tagName === "INPUT") el.focus({ preventScroll: true });
+      });
+      return;
+    }
     setLoading(true);
     setError("");
     try {
@@ -101,7 +113,7 @@ export default function OrderPage() {
             <div className="ring" />
             <div className="tag">
               <div className="name">{result.petName}</div>
-              <div className="qrbox"><img src={qrPngUrl(finalUrl, 220)} alt="QR" /></div>
+              <div className="qrbox"><QrImg value={finalUrl} size={220} /></div>
             </div>
           </div>
           <div style={{ maxWidth: 420 }}>
@@ -130,7 +142,7 @@ export default function OrderPage() {
           <div className="tag">
             <div className="name">{form.petName || t.petName}</div>
             <div className="qrbox">
-              {liveUrl ? <img src={qrPngUrl(liveUrl, 180)} alt="QR" /> : <div style={{ width: "100%", paddingTop: "100%" }} />}
+              <QrImg value={liveUrl} size={180} />
             </div>
           </div>
         </div>
@@ -140,11 +152,11 @@ export default function OrderPage() {
         <div className="grid2">
           <div className="field">
             <label>{t.petName} *</label>
-            <input value={form.petName} onChange={(e) => set("petName", lettersOnly(e.target.value))} />
+            <input className={miss("petName")} value={form.petName} onChange={(e) => set("petName", lettersOnly(e.target.value))} />
           </div>
           <div className="field">
             <label>{t.ownerName}</label>
-            <input value={form.ownerName} onChange={(e) => set("ownerName", lettersOnly(e.target.value))} />
+            <input autoComplete="name" value={form.ownerName} onChange={(e) => set("ownerName", lettersOnly(e.target.value))} />
           </div>
 
           <div className="field">
@@ -153,7 +165,7 @@ export default function OrderPage() {
               <select value={form.phone1Country} onChange={(e) => set("phone1Country", e.target.value)}>
                 {COUNTRIES.map((c) => <option key={c.code} value={c.dial}>{c.dial} {c.code}</option>)}
               </select>
-              <input inputMode="numeric" value={form.phone1} onChange={(e) => set("phone1", digitsOnly(e.target.value))} placeholder="6X XXX XXXX" />
+              <input className={miss("phone1")} type="tel" inputMode="numeric" autoComplete="tel-national" value={form.phone1} onChange={(e) => set("phone1", digitsOnly(e.target.value))} placeholder="6X XXX XXXX" />
             </div>
           </div>
           <div className="field">
@@ -213,11 +225,11 @@ export default function OrderPage() {
         <div className="grid3">
           <div className="field" style={{ gridColumn: "1 / -1" }}>
             <label>{t.street} *</label>
-            <input value={form.street} onChange={(e) => set("street", e.target.value)} />
+            <input className={miss("street")} autoComplete="street-address" value={form.street} onChange={(e) => set("street", e.target.value)} />
           </div>
           <div className="field">
             <label>{t.city} *</label>
-            <input value={form.city} onChange={(e) => set("city", lettersOnly(e.target.value))} />
+            <input className={miss("city")} autoComplete="address-level2" value={form.city} onChange={(e) => set("city", lettersOnly(e.target.value))} />
           </div>
           <div className="field">
             <label>{t.municipality}</label>
@@ -225,15 +237,15 @@ export default function OrderPage() {
           </div>
           <div className="field">
             <label>{t.postal} *</label>
-            <input inputMode="numeric" value={form.postal} onChange={(e) => set("postal", digitsOnly(e.target.value))} />
+            <input className={miss("postal")} inputMode="numeric" autoComplete="postal-code" value={form.postal} onChange={(e) => set("postal", digitsOnly(e.target.value))} />
           </div>
           <div className="field">
             <label>{t.country}</label>
-            <input value={form.country} onChange={(e) => set("country", lettersOnly(e.target.value))} />
+            <input autoComplete="country-name" value={form.country} onChange={(e) => set("country", lettersOnly(e.target.value))} />
           </div>
           <div className="field">
             <label>{t.deliveryPhone} *</label>
-            <input inputMode="numeric" value={form.deliveryPhone} onChange={(e) => set("deliveryPhone", digitsOnly(e.target.value))} />
+            <input className={miss("deliveryPhone")} type="tel" inputMode="numeric" autoComplete="tel-national" value={form.deliveryPhone} onChange={(e) => set("deliveryPhone", digitsOnly(e.target.value))} />
           </div>
         </div>
         <div style={{ marginBottom: 20 }}>
@@ -331,10 +343,10 @@ export default function OrderPage() {
         </div>
 
         {error && <div className="error">{error}</div>}
-        <button className="primary naruciSubmit" disabled={!canSubmit || loading} onClick={submit}>
+        <button className="primary naruciSubmit" disabled={loading} onClick={submit}>
           {loading ? "..." : t.order}
         </button>
-        {!canSubmit && !loading && <p className="slotNeed">{t.fillRequired}</p>}
+        {tried && !canSubmit && !loading && <p className="slotNeed">{t.fillRequired}</p>}
         <p className="heroctaNote" style={{ marginTop: 8 }}>{t.riskFreeNote}</p>
         <p className="ordernote">
           {t.orderNote} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

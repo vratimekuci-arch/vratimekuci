@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { PROMO_PRICE, REGULAR_PRICE } from "@/lib/config";
@@ -37,7 +38,7 @@ export default function Home() {
         </div>
 
         <div className="productstage">
-          <img className="prod prodA" src="/images/tags/strap-name.png" alt="QR privezak za ljubimca" />
+          <Image className="prod prodA" src="/images/tags/strap-name.png" alt="QR privezak za ljubimca" width={623} height={401} sizes="(max-width: 980px) 66vw, 400px" priority />
           <div className="pricesticker"><s>{REGULAR_PRICE}</s>{PROMO_PRICE}<small>RSD</small></div>
           {/* mini telefon: šta vidi onaj ko skenira privezak */}
           <div className="heroPhone" aria-hidden="true">
@@ -86,7 +87,7 @@ export default function Home() {
           </Link>
           <p className="madeInSerbia">🇷🇸 {t.madeInSerbia}</p>
         </div>
-        <img className="finalctaImg" src="/images/tags/ring-name.png" alt="" aria-hidden="true" />
+        <Image className="finalctaImg" src="/images/tags/ring-name.png" alt="" aria-hidden="true" width={624} height={400} sizes="(max-width: 980px) 200px, 320px" />
       </section>
     </div>
   );

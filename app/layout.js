@@ -1,5 +1,12 @@
 import { LanguageProvider } from "@/lib/i18n";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+
+// Fontovi se hostuju sa našeg domena (next/font): brže na telefonu, bez skakanja teksta.
+const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body", display: "swap" });
+const head = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-head", display: "swap" });
+
+export const viewport = { themeColor: "#fffaf0", width: "device-width", initialScale: 1 };
 
 // PROMENI ako i kad dobiješ pravi domen — bitno za Google i za deljenje linkova.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vratimekuci.com";
@@ -28,7 +35,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="sr">
+    <html lang="sr" className={`${inter.variable} ${head.variable}`}>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>

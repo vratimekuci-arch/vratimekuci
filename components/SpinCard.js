@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef } from "react";
+import Image from "next/image";
 import { useI18n } from "@/lib/i18n";
 
 export default function SpinCard({ src, caption }) {
@@ -49,8 +50,11 @@ export default function SpinCard({ src, caption }) {
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
-        <img
+        <Image
           src={src}
+          width={624}
+          height={400}
+          sizes="(max-width: 980px) 45vw, 260px"
           alt={caption}
           className="spinCardImg"
           style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import ScanFooter from "@/components/ScanFooter";
 import ShareLocation from "@/components/ShareLocation";
@@ -28,7 +29,7 @@ export const dynamic = "force-dynamic";
 function Brand() {
   return (
     <div className="nav">
-      <a className="brand" href="/"><img src="/logo.png" alt="Vrati Me Kući" className="brandlogo" /> Vrati Me Kući</a>
+      <a className="brand" href="/"><Image src="/logo.png" alt="Vrati Me Kući" className="brandlogo" width={48} height={53} priority /> Vrati Me Kući</a>
     </div>
   );
 }

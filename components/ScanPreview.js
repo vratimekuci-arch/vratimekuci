@@ -20,7 +20,7 @@ export default function ScanPreview({ mode = "contact" }) {
             <>
               <div className="pplabel">🐾</div>
               <div className="ppname">{t.scanRoamingLabel}</div>
-              <p style={{ fontSize: 12.5, color: "#555", textAlign: "center", lineHeight: 1.5, padding: "0 6px" }}>
+              <p>
                 {t.scanRoamingText.replace("{name}", "Reks")}
               </p>
             </>

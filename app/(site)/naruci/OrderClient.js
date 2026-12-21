@@ -106,9 +106,9 @@ export default function OrderPage() {
 
   if (step === "done" && result) {
     return (
-      <div className="panel" style={{ marginTop: 28 }}>
+      <div className="panel" style={{ marginTop: 48 }}>
         <div className="panelhead"><h2>{t.orderReceived}</h2></div>
-        <div style={{ display: "flex", gap: 32, flexWrap: "wrap", alignItems: "center" }}>
+        <div className="orderdone">
           <div className="tagcard" style={{ width: 240 }}>
             <div className="ring" />
             <div className="tag">
@@ -117,11 +117,11 @@ export default function OrderPage() {
             </div>
           </div>
           <div style={{ maxWidth: 420 }}>
-            <p style={{ color: "rgba(243,238,226,0.75)", lineHeight: 1.6 }}>{t.qrWorksNote}</p>
-            <p style={{ color: "rgba(243,238,226,0.6)", fontSize: 13.5, marginBottom: 18 }}>
-              {t.orderNote} <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--brass)" }}>{CONTACT_EMAIL}</a>
+            <p>{t.qrWorksNote}</p>
+            <p className="ordernote" style={{ marginBottom: 20 }}>
+              {t.orderNote} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </p>
-            <a className="ghost" href={finalUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", textDecoration: "none" }}>
+            <a className="ghost" href={finalUrl} target="_blank" rel="noreferrer">
               {t.openPublicPage}
             </a>
           </div>
@@ -132,12 +132,14 @@ export default function OrderPage() {
 
   return (
     <div>
-      <div className="pagesection" style={{ paddingBottom: 0 }}>
+      <div className="pagesection" style={{ paddingTop: 56 }}>
         <h1>{t.createProfile}</h1>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "center", padding: "20px 28px 0" }}>
-        <div className="tagcard" style={{ width: 220 }}>
+      <div className="orderlayout">
+      {/* Pregled priveska uživo — sa strane na računaru, iznad forme na telefonu */}
+      <aside className="orderaside">
+        <div className="tagcard">
           <div className="ring" />
           <div className="tag">
             <div className="name">{form.petName || t.petName}</div>
@@ -146,7 +148,9 @@ export default function OrderPage() {
             </div>
           </div>
         </div>
-      </div>
+        <div className="orderasideprice"><s>{REGULAR_PRICE}</s>{PROMO_PRICE} RSD</div>
+        <p className="orderasidenote">{t.riskFreeNote}</p>
+      </aside>
 
       <div className="panel">
         <div className="grid2">
@@ -351,6 +355,7 @@ export default function OrderPage() {
         <p className="ordernote">
           {t.orderNote} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
+      </div>
       </div>
     </div>
   );

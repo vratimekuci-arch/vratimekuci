@@ -39,7 +39,7 @@ export default function ScanCard({ pet, place, demo = false }) {
       {notes && <div className="infoline">⚠ {notes}</div>}
       {place && <div className="infoline">📍 {place}</div>}
       {!tel1 && !tel2 && (
-        <p style={{ fontSize: 13.5, color: "#666", textAlign: "center" }}>{t.scanNoContact}</p>
+        <p className="scanRoamingP">{t.scanNoContact}</p>
       )}
     </div>
   );

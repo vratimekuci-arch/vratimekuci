@@ -23,11 +23,12 @@ export default function Home() {
           <h1 dangerouslySetInnerHTML={{ __html: t.tagline.replace("QR", "<em>QR</em>") }} />
           <p className="herosub">{t.heroSub}</p>
           <div className="herocta">
-            <Link href="/naruci" className="primary" style={{ textDecoration: "none" }}>
-              {t.navOrder} <ArrowRight size={16} />
+            <Link href="/naruci" className="primary">
+              {t.navOrder} <ArrowRight size={18} />
             </Link>
-            <span className="heroctaNote">{t.riskFreeNote}</span>
+            <a href="/p/demo" className="ghost">{t.tryDemo}</a>
           </div>
+          <span className="heroctaNote">{t.riskFreeNote}</span>
           <Link href="/faq#cip" className="chipHookInline">
             🐾 <strong>{t.chipHookTitle}</strong> — {t.chipHookText} <span className="chipHookInlineArrow">{t.chipHookCta}</span>
           </Link>
@@ -35,9 +36,16 @@ export default function Home() {
 
         <div className="productstage">
           <img className="prod prodA" src="/images/tags/strap-name.png" alt="QR privezak za ljubimca" />
-          <img className="prod prodB" src="/images/tags/ring-name.png" alt="QR privezak sa alkicom" />
           <div className="pricesticker">{PROMO_PRICE}<small>RSD</small></div>
-          <div className="foundchip" aria-hidden="true">📱 {t.heroPoints[2].title}</div>
+          {/* mini telefon: šta vidi onaj ko skenira privezak */}
+          <div className="heroPhone" aria-hidden="true">
+            <span className="heroPhoneLabel">📱 {t.heroScanLabel}</span>
+            <div className="heroPhoneScreen">
+              <div className="pplabel">{t.scanFoundLabel}</div>
+              <div className="ppname">Luna</div>
+              <div className="callbtn">{t.scanCallPrefix}</div>
+            </div>
+          </div>
         </div>
       </div>
       </div>
@@ -67,7 +75,7 @@ export default function Home() {
         <div className="finalctaText">
           <h2>{t.finalCtaTitle}</h2>
           <p>{t.finalCtaText}</p>
-          <Link href="/naruci" className="primary finalctaBtn" style={{ textDecoration: "none" }}>
+          <Link href="/naruci" className="primary finalctaBtn">
             {t.navOrder} — {PROMO_PRICE} RSD <ArrowRight size={18} />
           </Link>
           <p className="madeInSerbia">🇷🇸 {t.madeInSerbia}</p>

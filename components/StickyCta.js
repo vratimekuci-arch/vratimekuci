@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
+import { PROMO_PRICE } from "@/lib/config";
 
 export default function StickyCta() {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ export default function StickyCta() {
 
   return (
     <Link href="/naruci" className="stickycta">
-      {t.navOrder} →
+      {t.navOrder} — {PROMO_PRICE} RSD →
     </Link>
   );
 }

@@ -149,7 +149,9 @@ export default function OrderPage() {
           </div>
         </div>
         <div className="orderasideprice"><s>{REGULAR_PRICE}</s>{PROMO_PRICE} RSD</div>
-        <p className="orderasidenote">{t.riskFreeNote}</p>
+        <ul className="orderasidechecks">
+          {t.guaranteePoints.map((x, i) => <li key={i}>✓ {x}</li>)}
+        </ul>
       </aside>
 
       <div className="panel">

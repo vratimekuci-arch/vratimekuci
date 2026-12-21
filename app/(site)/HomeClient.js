@@ -3,9 +3,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { PROMO_PRICE } from "@/lib/config";
+import { PROMO_PRICE, REGULAR_PRICE } from "@/lib/config";
 import TrustBar from "@/components/TrustBar";
 import StepsSection from "@/components/sections/StepsSection";
+import LostSection from "@/components/sections/LostSection";
+import GuaranteeSection from "@/components/sections/GuaranteeSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import GallerySection from "@/components/sections/GallerySection";
 import FaqSection from "@/components/sections/FaqSection";
@@ -36,7 +38,7 @@ export default function Home() {
 
         <div className="productstage">
           <img className="prod prodA" src="/images/tags/strap-name.png" alt="QR privezak za ljubimca" />
-          <div className="pricesticker">{PROMO_PRICE}<small>RSD</small></div>
+          <div className="pricesticker"><s>{REGULAR_PRICE}</s>{PROMO_PRICE}<small>RSD</small></div>
           {/* mini telefon: šta vidi onaj ko skenira privezak */}
           <div className="heroPhone" aria-hidden="true">
             <span className="heroPhoneLabel">📱 {t.heroScanLabel}</span>
@@ -56,14 +58,17 @@ export default function Home() {
         </div>
       </div>
 
+      <LostSection />
       <StepsSection />
 
       <div className="priceHook reveal">
+        <span className="savebadge">{t.saveLabel.replace("{n}", REGULAR_PRICE - PROMO_PRICE)}</span>
         <h2>{t.priceHookTitle}</h2>
         <p>{t.priceHookText}</p>
       </div>
 
       <TrustBar />
+      <GuaranteeSection />
 
       {/* Skrol kroz sve sekcije — svaka od njih ima i svoju samostalnu stranicu (tab) */}
       <HowItWorksSection />
@@ -75,6 +80,7 @@ export default function Home() {
         <div className="finalctaText">
           <h2>{t.finalCtaTitle}</h2>
           <p>{t.finalCtaText}</p>
+          <p className="finalctaPrice"><s>{REGULAR_PRICE} RSD</s> <strong>{PROMO_PRICE} RSD</strong> <span className="savebadge">{t.saveLabel.replace("{n}", REGULAR_PRICE - PROMO_PRICE)}</span></p>
           <Link href="/naruci" className="primary finalctaBtn">
             {t.navOrder} — {PROMO_PRICE} RSD <ArrowRight size={18} />
           </Link>

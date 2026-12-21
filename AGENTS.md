@@ -89,7 +89,22 @@ Tabele: `pets`, `owner_addresses`, `orders`, `scan_events`. RLS je uključen na 
 ## Deploy
 Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vrati-me-kuci`) → Vercel sam pravi deploy. Posle izmene SQL-a ručno pokrenuti `supabase_schema.sql`. Posle izmene env promenljivih: Redeploy.
 
+## Dizajn (v5+, decembar 2026) — poštuj pri svakoj izmeni frontenda
+- **Telefon je prioritet.** Svaku izmenu prvo proveri na 375 px, pa tek onda na računaru.
+- Svetla tema: krem podloga `--bg`, crni obrisi (2px `--ink`), žuta boja priveska `--yellow`, zeleno `--green` za "Pozovi", "tvrda" senka `--shadow` / `--shadow-lg`. Sve boje su promenljive u vrhu `app/globals.css`. Stara imena (`--brass`, `--panel`...) postoje samo radi kompatibilnosti.
+- Fontovi idu preko `next/font` u `app/layout.js` (Inter + Bricolage Grotesque), ne preko CSS @import. Slike idu preko `next/image` (Vercel šalje WebP).
+- CSS je u slojevima na kraju `globals.css` (v6 prodajni elementi, v7 telefon). Novi stilovi za telefon idu u `@media(max-width:640px)` ili `820px`.
+- Početna (`HomeClient.js`) ide ovim redom: hero sa mini telefonom "Ovo vidi nalazač" → traka → LostSection (bez/sa priveskom) → StepsSection → cena sa "Uštedi" → TrustBar → GuaranteeSection → Kako radi → Galerija → Pitanja → Kontakt → crni završni poziv.
+- Forma: na računaru `.orderlayout` (forma + žuti `.orderaside` sa strane); na telefonu kompaktan aside i lepljivo dugme "Poruči".
+- Na telefonu je meni ☰ u `components/Nav.js`.
+- **Bez izmišljenih recenzija, brojača kupaca i lažne hitnosti.** Tvrdnje na sajtu moraju da odgovaraju stvarnim uslovima (pouzeće, besplatna zamena QR-a, bez pretplate).
+- QR se pravi lokalno (`components/QrImg.js`, paket `qrcode`), nikad preko spoljnog servisa.
+- Skenirana stranica `/p/[slug]`: tekst se prikazuje na jeziku telefona (`components/ScanCard.js`). Server klijentu šalje SAMO polja koja je vlasnik dozvolio.
+- Pre `npm run build` zaustavi `npm run dev`, jer dele `.next` folder.
+
 ## Poznato / ideje za dalje
+- Dodati prave fotografije u `public/images/gallery/` (1.jpg, 2.jpg, 3.jpg) i prave utiske kupaca kad postoje.
+- Dostavu naplaćuje kurir pri uručenju (piše u FAQ). Sajt prikazuje samo cenu priveska.
 - Mejl obaveštenje sa lokacijom nema ograničenje učestalosti (ping ima 1 na 10 min) — može se dodati.
 - Mejl pri narudžbini se ne potvrđuje probnim mejlom (samo stroga provera formata + predlog za greške u kucanju).
 - SMS/Viber obaveštenja su namerno odbačena (plaća se po poruci); ostaje samo mejl.

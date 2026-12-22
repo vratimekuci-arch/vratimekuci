@@ -63,7 +63,7 @@ lib/
 middleware.js               štiti /admin* (osim /admin/login): mora prijava + email u ADMIN_EMAILS
 supabase_schema.sql         kompletna šema, idempotentna
 fix-schema-cache.sql        samo "notify pgrst, 'reload schema';" + kolone, za grešku "schema cache"
-stampa/privezak.scad       OpenSCAD skripta za STL priveska (nije deo sajta); mere se računaju iz širine ogrlice
+stampa/privezak.scad       OpenSCAD skripta za STL priveska (nije deo sajta): lice nadole, žuto telo + crni QR (AMS), dve veličine
 ```
 
 ## Tok podataka

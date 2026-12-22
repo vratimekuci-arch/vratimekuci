@@ -1,90 +1,108 @@
 // Vrati Me Kući: privezak sa QR kodom. Sve mere su u milimetrima.
-// Štampa: licem nagore, promena boje na visini "debljina_priveska".
+// Štampa se LICEM NADOLE, bez potpore: žuto telo + crni QR u ravni sa površinom (AMS).
 
 /* ===== 1. MENJAŠ ZA SVAKU NARUDŽBINU ===== */
 naziv_fajla  = "awe3li-Crni.svg"; // SVG iz admin panela, u istom folderu kao skripta
-tip_priveska = 1;                 // 1 = klizač na ogrlicu, 2 = klasičan sa alkicom
-prikazi_ime  = false;             // true = sa imenom, false = samo QR kod
+tip_priveska = 1;                 // 1 = klizač na ogrlicu, 2 = alkica
+slot_sirina  = 25;                // širina ogrlice iz narudžbine (samo za klizač)
+prikazi_ime  = true;              // true = sa imenom, false = samo QR kod
 ime_psa      = "Žuća";
-slot_sirina  = 25;                // širina ogrlice iz narudžbine (samo za tip 1)
-razrez       = 3.0;               // kosi otvor za ubacivanje: debljina trake + oko 0.5
+velicina     = "auto";            // "auto", "mala" (mačke i mali psi) ili "standardna"
 
-/* ===== 2. MENJAŠ RETKO ===== */
-debljina_priveska = 3.0;
-visina_reljefa    = 0.6;
-slot_debljina     = 4.0;          // koliko debela traka staje u prorez
-zazor             = 0.5;          // da traka lakše klizi
-qr                = 31.5;         // 25 kockica x 1.26 mm = po 3 linije dizne 0.4
-visina_slova      = 5.0;          // dugačka imena se sama smanjuju
-tiha_zona         = 3.0;          // prazno oko QR koda, ne smanjuj
-zid               = 4.0;          // materijal oko proreza
-ivica_imena       = 2.0;          // od imena do donje ivice
-zakosenje         = 0.4;          // oborene ivice, u koracima od 0.2 (visina sloja)
-font_teksta       = "Arial:style=Bold";
-$fn               = 60;
+deo          = 0;                 // 0 = pregled, 1 = žuti STL, 2 = crni STL
+
+/* ===== 2. MENJAŠ SAMO AKO PROBA POKAŽE DA TREBA ===== */
+// Debljina trake se procenjuje iz širine: 10 mm -> 1.7, 25 mm -> 2.75, 40 mm -> 3.8.
+// Ako znaš tačnu debljinu, upiši je umesto formule.
+debljina_trake = min(4.5, 1 + slot_sirina * 0.07);
+razrez         = debljina_trake + 0.3;  // kosi otvor: teško ulazi = povećaj, ispada = smanji
+font_teksta    = "Arial:style=Bold";
+$fn            = 24;                   // veće samo usporava, razlika je ispod 0.04 mm
 
 /* ===== 3. RAČUNA SE SAMO ===== */
 klizac = tip_priveska == 1;
-slot_v = slot_sirina + zazor;
-slot_d = slot_debljina + zazor;
+mala   = velicina == "mala" || (velicina == "auto" && klizac && slot_sirina <= 15);
+
+qr        = mala ? 25  : 31.5;    // manje od 25 se slabije čita
+rub       = mala ? 2.5 : 3;       // prazno oko QR koda
+debljina  = mala ? 2.4 : 3;
+slova     = mala ? 4.2 : 5;
+rupa      = mala ? 4   : 4.5;     // rupa za alkicu
+zid_rupe  = mala ? 3   : 3.5;
+sloj      = 0.2;                  // visina sloja u Bambu Studiju
+zakosenje = 0.6;                  // oborene ivice; tolika je i dubina crnog
+
+lice   = qr + 2 * rub;
+slot_v = slot_sirina + 1;                       // prorez, po širini trake
+slot_d = debljina_trake + 1.2;                  // prorez, po debljini trake
+zid    = min(6, 2.6 + slot_sirina * 0.075);     // šira ogrlica = jači zid
 
 // Širina slova je procenjena (0.9 visine), pa se dugačka imena smanjuju da stanu.
-tekst = min(visina_slova, (qr + 2 * tiha_zona - 2) / (max(1, len(ime_psa)) * 0.9));
+tekst   = min(slova, (lice - 4) / (max(1, len(ime_psa)) * 0.9));
 // 1.6 = kvačica iznad slova (Ž) + rep ispod slova (g, j)
-donji_deo = prikazi_ime ? tiha_zona + tekst * 1.6 + ivica_imena : tiha_zona;
+sadrzaj = lice + (prikazi_ime ? tekst * 1.6 + 2 : 0);
+sirina  = lice + (klizac ? 2 * (slot_d + zid) : 0);
+visina  = klizac ? max(sadrzaj, slot_v + 2 * zid) : sadrzaj;
+qr_y    = sadrzaj / 2 - rub - qr / 2;
+tekst_y = -sadrzaj / 2 + 2 + tekst * 0.3;       // linija na kojoj stoje slova
 
-sadrzaj = tiha_zona + qr + donji_deo;
-sirina  = qr + 2 * tiha_zona + (klizac ? 2 * (slot_d + zid) : 0);
-duzina  = klizac ? max(sadrzaj, slot_v + 2 * zid) : sadrzaj;
-
-qr_y    = sadrzaj / 2 - tiha_zona - qr / 2;
-tekst_y = -sadrzaj / 2 + ivica_imena + tekst * 0.3; // linija na kojoj stoje slova
-
-echo(str("Pločica: ", sirina, " x ", duzina, " mm"));
+echo(str(mala ? "MALA " : "STANDARDNA ", sirina, " x ", visina + (klizac ? 0 : rupa + zid_rupe), " mm"));
 if (prikazi_ime && tekst < 3) echo("PAŽNJA: ime je dugačko, slova su sitna za štampu.");
 
 /* ===== 4. OBLIK ===== */
+module ploca(s, v, r) { offset(r = r) square([s - 2 * r, v - 2 * r], center = true); }
+
 module prorez() {
-    hull() for (s = [-1, 1])
-        translate([sirina/2 - zid - slot_d/2, s * (slot_v - slot_d)/2]) circle(d = slot_d);
+    translate([sirina/2 - zid - slot_d/2, 0]) ploca(slot_d, slot_v, 1);
     // Kos je da traka, koja u prorezu stoji uspravno, ne može sama da izađe.
     translate([sirina/2 - zid/2, 0]) rotate(45)
         square([(zid + razrez) * 1.42, razrez], center = true);
 }
 
 module oblik() {
-    // Ovaj par offset-a zaobljuje oštre uglove kod kosog otvora.
-    offset(r = 0.8) offset(delta = -0.8) difference() {
-        union() {
-            offset(r = 2.5) square([sirina - 5, duzina - 5], center = true);
-            if (!klizac) hull() {
-                translate([0, duzina/2 + 3]) circle(r = 5.25);
-                translate([0, duzina/2 - 1]) square([14, 2], center = true);
-            }
+    if (klizac)
+        // Par offset-a zaobljuje oštre vrhove kod kosog otvora.
+        offset(r = 0.6) offset(delta = -0.6) difference() {
+            ploca(sirina, visina, 4);
+            prorez();
+            mirror([1, 0]) prorez();
         }
-        if (klizac) { prorez(); mirror([1, 0]) prorez(); }
-        else translate([0, duzina/2 + 3]) circle(r = 2.25);
+    else difference() {
+        // Krov kućice: nema uglova za zapinjanje, a rupa ima jak zid.
+        hull() {
+            ploca(sirina, visina, 4);
+            translate([0, visina/2 + rupa/2]) circle(d = rupa + 2 * zid_rupe);
+        }
+        translate([0, visina/2 + rupa/2]) circle(d = rupa);
     }
 }
 
-module plocica() {
-    for (i = [0 : round(zakosenje / 0.2)])
-        translate([0, 0, i * 0.2])
-            linear_extrude(height = debljina_priveska - i * 0.4)
-                offset(delta = i * 0.2 - zakosenje) oblik();
-}
-
-module reljef() {
-    // Ulazi 0.01 u pločicu da STL bude jedno telo.
-    translate([0, 0, debljina_priveska - 0.01])
-    linear_extrude(height = visina_reljefa + 0.01) {
+// Ogledalo je namerno: lice je dole, na ploči štampača.
+module crno_2d() {
+    mirror([1, 0]) {
         // Offset razdvaja kockice koje se dodiruju samo uglom (inače STL ima grešku).
-        translate([0, qr_y]) offset(r = 0.1) offset(delta = -0.1)
+        translate([0, qr_y]) offset(delta = -0.02)
             resize([qr, qr]) import(naziv_fajla, center = true);
         if (prikazi_ime) translate([0, tekst_y])
-            text(ime_psa, size = tekst, halign = "center", font = font_teksta);
+            text(ime_psa, size = tekst, halign = "center", font = font_teksta, $fn = 16);
     }
 }
 
-color("white") plocica();
-color("black") reljef();
+module crno() { linear_extrude(height = zakosenje) crno_2d(); }
+
+module uvucen(koliko) { offset(delta = -koliko) oblik(); }
+
+module zuto() {
+    // Lice sa urezanim crnim, pa stepenice po ivici. Crno se seče samo jednom, inače F6 traje minutima.
+    linear_extrude(height = zakosenje) difference() { uvucen(zakosenje); crno_2d(); }
+    for (z = [sloj : sloj : zakosenje - sloj/2])
+        translate([0, 0, z]) linear_extrude(height = zakosenje - z)
+            difference() { uvucen(zakosenje - z); uvucen(zakosenje - z + sloj); }
+    translate([0, 0, zakosenje]) linear_extrude(height = debljina - 2 * zakosenje) oblik();
+    for (z = [0 : sloj : zakosenje - sloj/2])
+        translate([0, 0, debljina - zakosenje + z]) linear_extrude(height = sloj) uvucen(z + sloj);
+}
+
+if (deo == 1) zuto();
+else if (deo == 2) crno();
+else rotate([0, 180, 0]) { color("gold") zuto(); color([0.1, 0.1, 0.1]) crno(); }

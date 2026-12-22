@@ -18,7 +18,7 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Besplatan digitalni profil ljubimca i QR privezak koji nalazača odmah odvede na stranicu sa vašim kontaktom. 3D štampa, plaćanje pouzećem, bez pretplate.",
+    "QR privezak za ogrlicu koji nalazača odmah odvede na stranicu sa vašim kontaktom. Profil ljubimca je uključen. 3D štampa, plaćanje pouzećem, bez pretplate.",
   keywords: [
     "QR privezak za pse", "QR privezak za mačke", "izgubljen pas", "izgubljena mačka",
     "privezak za ogrlicu", "identifikacija ljubimca", "pronađi ljubimca", "3D štampan privezak",

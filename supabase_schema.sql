@@ -53,16 +53,8 @@ drop policy if exists "javno citanje profila" on pets;
 drop policy if exists "vlasnik menja svoj profil" on pets;
 drop policy if exists "vlasnik pravi profil" on pets;
 
-create policy "javno citanje profila" on pets
-  for select using (true);
-
-create policy "vlasnik menja svoj profil" on pets
-  for update using (auth.uid() = owner_user_id);
-
-create policy "vlasnik pravi profil" on pets
-  for insert with check (auth.uid() = owner_user_id);
-
--- owner_addresses i orders NEMAJU javne policy — pristup ide isključivo preko
+-- NIJEDNA tabela nema javne policy: ranije javno čitanje "pets" je otkrivalo i sakrivene telefone i mejlove.
+-- Pristup svim tabelama ide isključivo preko
 -- service_role ključa na serveru (admin panel, API rute), nikad direktno iz browsera.
 
 -- Dodatak: tip priveska (standardni / gravirani) po narudžbini — bezbedno za ponovno pokretanje

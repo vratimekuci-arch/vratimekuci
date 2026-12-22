@@ -6,7 +6,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vratimekuci.com";
 export const metadata = {
   title: "Vrati Me Kući — QR privezak za pse i mačke sa vašim brojem telefona",
   description:
-    "Besplatan digitalni profil ljubimca i QR privezak koji nalazača odmah odvede na stranicu sa vašim kontaktom. 3D štampa, plaćanje pouzećem, bez pretplate.",
+    "QR privezak za ogrlicu koji nalazača odmah odvede na stranicu sa vašim kontaktom. Profil ljubimca je uključen. 3D štampa, plaćanje pouzećem, bez pretplate.",
 };
 
 // Strukturirani podaci za Google (proizvod + cena u rezultatima pretrage).

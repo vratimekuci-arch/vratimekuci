@@ -5,7 +5,7 @@ import { COUNTRIES } from "@/lib/countries";
 import { lettersOnly, digitsOnly, withoutTrunkZero, isValidEmail, suggestEmail } from "@/lib/validators";
 import CollarWidth from "@/components/CollarWidth";
 import { makeSlug } from "@/lib/slug";
-import { REGULAR_PRICE, PROMO_PRICE, CONTACT_EMAIL } from "@/lib/config";
+import { REGULAR_PRICE, PROMO_PRICE, CONTACT_EMAIL, NOTIFY_ENABLED } from "@/lib/config";
 import TagIcon from "@/components/TagIcon";
 import QrImg from "@/components/QrImg";
 
@@ -24,6 +24,7 @@ const empty = {
   notifyScan: false,
   notifyEmail: "",
   slotWidthMm: "",
+  extra: "", // skriveno polje za robote
   petSize: "", // "small" | "large", samo za alkicu
 };
 
@@ -165,6 +166,7 @@ export default function OrderPage() {
 
       <div className="panel">
         <div className="panelhead"><h2><span className="formnum">1</span>{t.formTag}</h2></div>
+        <input className="hp" name="extra" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.extra} onChange={(e) => set("extra", e.target.value)} />
         <div className="field">
           <label>{t.petName} *</label>
           <input className={miss("petName")} value={form.petName} onChange={(e) => set("petName", lettersOnly(e.target.value))} />
@@ -309,24 +311,26 @@ export default function OrderPage() {
           </div>
         )}
 
-        <div className="privacy">
-          <h4>{t.notifyTitle}</h4>
-          <Toggle label={t.notifyToggle} on={form.notifyScan} onClick={() => set("notifyScan", !form.notifyScan)} />
-          {form.notifyScan && (
-            <div className="field" style={{ marginTop: 12 }}>
-              <p className="roamingPhoneHint" style={{ marginBottom: 12 }}>{t.notifyHint}</p>
-              <label>{t.notifyEmailLabel}</label>
-              <input ref={emailRef} type="email" inputMode="email" autoComplete="email" value={form.notifyEmail} onChange={(e) => set("notifyEmail", e.target.value.trim())} placeholder="ime@primer.com" />
-              {form.notifyEmail && !notifyEmailValid && <p className="slotNeed">{t.notifyEmailInvalid}</p>}
-              {emailSuggestion && (
-                <p className="slotNeed">
-                  {t.notifyEmailDidYouMean}{" "}
-                  <button type="button" className="ghost" style={{ padding: "2px 8px" }} onClick={() => set("notifyEmail", emailSuggestion)}>{emailSuggestion}</button>
-                </p>
-              )}
-            </div>
-          )}
-        </div>
+        {NOTIFY_ENABLED && (
+          <div className="privacy">
+            <h4>{t.notifyTitle}</h4>
+            <Toggle label={t.notifyToggle} on={form.notifyScan} onClick={() => set("notifyScan", !form.notifyScan)} />
+            {form.notifyScan && (
+              <div className="field" style={{ marginTop: 12 }}>
+                <p className="roamingPhoneHint" style={{ marginBottom: 12 }}>{t.notifyHint}</p>
+                <label>{t.notifyEmailLabel}</label>
+                <input ref={emailRef} type="email" inputMode="email" autoComplete="email" value={form.notifyEmail} onChange={(e) => set("notifyEmail", e.target.value.trim())} placeholder="ime@primer.com" />
+                {form.notifyEmail && !notifyEmailValid && <p className="slotNeed">{t.notifyEmailInvalid}</p>}
+                {emailSuggestion && (
+                  <p className="slotNeed">
+                    {t.notifyEmailDidYouMean}{" "}
+                    <button type="button" className="ghost" style={{ padding: "2px 8px" }} onClick={() => set("notifyEmail", emailSuggestion)}>{emailSuggestion}</button>
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="panelhead"><h2><span className="formnum">3</span>{t.addressSectionTitle}</h2></div>
         <div className="grid3">

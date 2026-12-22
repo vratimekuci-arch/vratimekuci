@@ -2,17 +2,15 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PawPrint, Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { PROMO_PRICE, REGULAR_PRICE } from "@/lib/config";
-import TrustBar from "@/components/TrustBar";
 import StepsSection from "@/components/sections/StepsSection";
 import LostSection from "@/components/sections/LostSection";
 import GuaranteeSection from "@/components/sections/GuaranteeSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import GallerySection from "@/components/sections/GallerySection";
 import FaqSection from "@/components/sections/FaqSection";
-import ContactSection from "@/components/sections/ContactSection";
 
 export default function Home() {
   const { t } = useI18n();
@@ -32,9 +30,6 @@ export default function Home() {
             <a href="/p/demo" className="ghost">{t.tryDemo}</a>
           </div>
           <span className="heroctaNote">{t.riskFreeNote}</span>
-          <Link href="/faq#cip" className="chipHookInline">
-            🐾 <strong>{t.chipHookTitle}</strong> — {t.chipHookText} <span className="chipHookInlineArrow">{t.chipHookCta}</span>
-          </Link>
         </div>
 
         <div className="productstage">
@@ -46,10 +41,13 @@ export default function Home() {
             <div className="heroPhoneScreen">
               <div className="pplabel">{t.scanFoundLabel}</div>
               <div className="ppname">Luna</div>
-              <div className="callbtn">{t.scanCallPrefix}</div>
+              <div className="callbtn"><Phone size={16} /> {t.scanCallPrefix}</div>
             </div>
           </div>
         </div>
+        <Link href="/faq#cip" className="chipHookInline">
+          <PawPrint size={16} aria-hidden="true" /> <strong>{t.chipHookTitle}</strong> — {t.chipHookText} <span className="chipHookInlineArrow">{t.chipHookCta}</span>
+        </Link>
       </div>
       </div>
 
@@ -68,14 +66,12 @@ export default function Home() {
         <p>{t.priceHookText}</p>
       </div>
 
-      <TrustBar />
       <GuaranteeSection />
 
       {/* Skrol kroz sve sekcije — svaka od njih ima i svoju samostalnu stranicu (tab) */}
       <HowItWorksSection />
       <GallerySection />
       <FaqSection />
-      <ContactSection />
 
       <section className="finalcta reveal">
         <div className="finalctaText">

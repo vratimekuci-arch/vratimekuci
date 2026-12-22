@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export default function ScanPreview({ mode = "contact" }) {
@@ -13,7 +14,7 @@ export default function ScanPreview({ mode = "contact" }) {
             <>
               <div className="pplabel">{t.scanFoundLabel}</div>
               <div className="ppname">Luna</div>
-              <div className="callbtn">{t.scanCallPrefix} Miloša</div>
+              <div className="callbtn"><Phone size={18} aria-hidden="true" /> {t.scanCallOwner}</div>
               <div className="infoline">{t.scanAllergyNote}</div>
             </>
           ) : (

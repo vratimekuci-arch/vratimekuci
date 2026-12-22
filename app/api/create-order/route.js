@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { makeSlug } from "@/lib/slug";
+import { makeSlug, SLUG } from "@/lib/slug";
 import { PROMO_PRICE, SHIPPING } from "@/lib/config";
 import { isValidEmail, withoutTrunkZero } from "@/lib/validators";
 
@@ -16,6 +16,12 @@ async function handle(req) {
     pageMode, attachmentType, showNameOnTag,
     slotWidthMm, petSize, notifyScan, notifyEmail,
   } = body;
+
+  // Skriveno polje: čovek ga ne vidi, a robot ga popuni. Vraćamo "uspeh" da ne pokušava ponovo.
+  if (body.extra) return NextResponse.json({ slug: makeSlug() });
+
+  const tooLong = Object.values(body).some((v) => typeof v === "string" && v.length > 500);
+  if (tooLong) return NextResponse.json({ error: "Neki podatak je predugačak." }, { status: 400 });
 
   const isRoaming = pageMode === "roaming";
 
@@ -35,12 +41,22 @@ async function handle(req) {
     return NextResponse.json({ error: "Izaberi veličinu ljubimca." }, { status: 400 });
   }
 
+  const isStrap = attachmentType === "strap";
+  // Širina ogrlice (samo za "Traka za navlačenje"): obavezna, u mm, sa decimalama.
+  let resolvedWidth = null;
+  if (isStrap) {
+    resolvedWidth = parseFloat(slotWidthMm);
+    if (!Number.isFinite(resolvedWidth) || resolvedWidth < 5 || resolvedWidth > 100) {
+      return NextResponse.json({ error: "Upiši širinu ogrlice (5–100 mm)." }, { status: 400 });
+    }
+  }
+
   const db = supabaseAdmin();
 
   // Koristimo slug koji je klijent već pokazao korisniku kao QR pregled,
   // tako da je fizički odštampan kod uvek tačno onaj koji radi.
   // Ako se (retko) poklopi sa postojećim, probamo par puta sa novim.
-  let slug = clientSlug || makeSlug();
+  let slug = SLUG.test(clientSlug) ? clientSlug : makeSlug();
   let pet, petErr;
   for (let attempt = 0; attempt < 5; attempt++) {
     const res = await db
@@ -84,17 +100,12 @@ async function handle(req) {
     contact_phone: deliveryPhone.trim(),
     show_address_public: !!showAddressPublic,
   });
-  if (addrErr) return NextResponse.json({ error: addrErr.message }, { status: 500 });
-
-  const isStrap = attachmentType === "strap";
-  // Širina ogrlice (samo za "Traka za navlačenje"): obavezna, u mm, sa decimalama.
-  let resolvedWidth = null;
-  if (isStrap) {
-    resolvedWidth = parseFloat(slotWidthMm);
-    if (!Number.isFinite(resolvedWidth) || resolvedWidth < 5 || resolvedWidth > 100) {
-      return NextResponse.json({ error: "Upiši širinu ogrlice (5–100 mm)." }, { status: 400 });
-    }
-  }
+  // Bez adrese ili narudžbine profil nema svrhu: brišemo ga (adresa se briše sama), pa kupac može da pokuša ponovo.
+  const undo = async (message) => {
+    await db.from("pets").delete().eq("id", pet.id);
+    return NextResponse.json({ error: message }, { status: 500 });
+  };
+  if (addrErr) return undo(addrErr.message);
 
   const { error: orderErr } = await db.from("orders").insert({
     pet_id: pet.id,
@@ -105,7 +116,7 @@ async function handle(req) {
     slot_size: isStrap ? "custom" : petSize === "small" ? "S" : "M", // alkica: S = mala, M = standardna
     slot_width_mm: resolvedWidth,
   });
-  if (orderErr) return NextResponse.json({ error: orderErr.message }, { status: 500 });
+  if (orderErr) return undo(orderErr.message);
 
   return NextResponse.json({ slug });
 }

@@ -56,7 +56,8 @@ lib/
   i18n.js                   SVI tekstovi, 5 jezika (sr, en, ru, zh, de) + LanguageProvider/useT
   validators.js             lettersOnly/digitsOnly/decimalOnly, isValidEmail, suggestEmail
   countries.js              pozivni brojevi
-  notify.js                 sendEmail (Resend), mapsLink, belgradeTime
+  notify.js                 sendEmail (Resend), belgradeTime
+  maps.js                   mapsLink (Google Maps link, server i klijent)
   slug.js                   generisanje slug-a za /p/[slug]
   supabase-admin.js         service-role klijent + isAdminEmail()
   supabase-server.js / supabase-browser.js   klijenti sa cookie sesijom
@@ -69,12 +70,11 @@ stampa/privezak.scad       OpenSCAD skripta za STL priveska (nije deo sajta): li
 ## Tok podataka
 1. **Narudžbina:** `OrderClient` → `POST /api/create-order` → server (service role) upisuje `pets` (javni profil, `slug`), `owner_addresses` (privatna adresa), `orders` (status, cena; `total` je generisana kolona = price + shipping).
 2. **Admin:** `/admin` čita `orders → pets → owner_addresses` + `scan_events`, menja status, preuzima QR (`/api/qr/[slug]`).
-3. **Skeniranje:** `/p/[slug]` (server komponenta, javna) prikazuje samo ono što vlasnik dozvoljava (`show_phone1`, `show_phone2`, `show_notes`, `show_address_public`, `page_mode`). Pri otvaranju klijent zove `/api/scan/ping`; ako je vlasnik uključio `notify_scan`, stiže mejl na `notify_email`. Nalazač može dugmetom da pošalje GPS → `/api/scan/location`.
+3. **Skeniranje:** `/p/[slug]` (server komponenta, javna) prikazuje samo ono što vlasnik dozvoljava (`show_phone1`, `show_phone2`, `show_notes`, `show_address_public`, `page_mode`). Nalazač dugmetom uzima GPS i dobija gotovu SMS poruku sa mapom za vlasnika. Kad je `NOTIFY_ENABLED = true` (`lib/config.js`; tek kad Resend radi) i vlasnik uključi `notify_scan`, umesto toga ide mejl: `/api/scan/ping` i `/api/scan/location`.
 
 ## Baza (Supabase)
 Tabele: `pets`, `owner_addresses`, `orders`, `scan_events`. RLS je uključen na svima:
-- `pets`: javno čitanje, vlasnik menja/pravi svoje.
-- `owner_addresses`, `orders`, `scan_events`: **nema javnih policy-ja** — pristup ISKLJUČIVO preko service role na serveru. Nikad ih ne čitaj iz browsera i nikad ne izlaži service role ključ.
+- **Nijedna tabela nema javne policy-je** (ni `pets`: tu su i sakriveni telefoni i mejlovi) — pristup ISKLJUČIVO preko service role na serveru. Nikad ih ne čitaj iz browsera i nikad ne izlaži service role ključ.
 - Pravilo za šemu: **svaka izmena = novi `alter table ... add column if not exists` na kraj `supabase_schema.sql`** (idempotentno, sme se pokretati više puta), pa `notify pgrst, 'reload schema';`. Vlasnik pokreće ceo fajl u Supabase SQL Editor-u.
 
 ## Konvencije (poštuj)
@@ -96,7 +96,7 @@ Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vr
 - Svetla tema: krem podloga `--bg`, crni obrisi (2px `--ink`), žuta boja priveska `--yellow` (privezak je žut, pa ide na tamnu ili svetlu podlogu, ne na žutu), zeleno `--green` za "Pozovi", "tvrda" senka `--shadow` / `--shadow-lg`. Sve boje su promenljive u vrhu `app/globals.css`. Stara imena (`--brass`, `--panel`...) postoje samo radi kompatibilnosti.
 - Fontovi idu preko `next/font` u `app/layout.js` (Inter + Bricolage Grotesque), ne preko CSS @import. Slike idu preko `next/image` (Vercel šalje WebP).
 - CSS je u slojevima na kraju `globals.css` (v6 prodajni elementi, v7 telefon). Novi stilovi za telefon idu u `@media(max-width:640px)` ili `820px`.
-- Početna (`HomeClient.js`) ide ovim redom: hero sa mini telefonom "Ovo vidi nalazač" → traka → LostSection (bez/sa priveskom) → StepsSection → cena sa "Uštedi" → TrustBar → GuaranteeSection → Kako radi → Galerija → Pitanja → Kontakt → crni završni poziv.
+- Početna (`HomeClient.js`) ide ovim redom: hero sa mini telefonom "Ovo vidi nalazač" → traka → LostSection (bez/sa priveskom) → StepsSection → cena sa "Uštedi" → GuaranteeSection → Kako radi → Galerija → Pitanja → crni završni poziv.
 - Forma: na računaru `.orderlayout` (forma + žuti `.orderaside` sa strane); na telefonu kompaktan aside i lepljivo dugme "Poruči".
 - Forma ima tri celine: 1 Privezak, 2 Kontakt za nalazača, 3 Adresa za dostavu, pa pregled narudžbine sa cenom.
 - Veličina priveska: klizač je dobija iz širine ogrlice, a za alkicu kupac bira veličinu ljubimca (`orders.slot_size`: S = mala, M = standardna).

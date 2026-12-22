@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useI18n } from "@/lib/i18n";
 
-export default function ScanFooter() {
+export default function ScanFooter({ cta = true }) {
   const { t } = useI18n();
   return (
     <div className="scanFooter">
@@ -10,7 +10,7 @@ export default function ScanFooter() {
       <p>
         {t.scanMadeOn} <a href="/">vratimekuci.com</a>
       </p>
-      <a href="/naruci" className="ghost scanFooterCta">{t.scanFooterCta}</a>
+      {cta && <a href="/naruci" className="ghost scanFooterCta">{t.scanFooterCta}</a>}
     </div>
   );
 }

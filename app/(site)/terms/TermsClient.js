@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { useI18n } from "@/lib/i18n";
-import { CONTACT_EMAIL, REGULAR_PRICE, PROMO_PRICE } from "@/lib/config";
+import { LEGAL_UPDATED, CONTACT_EMAIL, REGULAR_PRICE, PROMO_PRICE } from "@/lib/config";
 
 function fillPrices(text) {
   return text
@@ -10,14 +10,14 @@ function fillPrices(text) {
 }
 
 export default function TermsClient() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.terms;
 
   return (
     <div className="panel" style={{ marginTop: 28 }}>
       <div className="panelhead"><h2>{t.footerTerms}</h2></div>
       <div className="legaltext">
-        <p><strong>{p.updated}:</strong> {new Date().toLocaleDateString()}</p>
+        <p><strong>{p.updated}:</strong> {new Date(LEGAL_UPDATED).toLocaleDateString(lang === "sr" ? "sr-Latn-RS" : lang, { timeZone: "UTC" })}</p>
 
         {p.sections.map((s, i) => (
           <div key={i}>

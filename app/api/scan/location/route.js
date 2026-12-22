@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { sendEmail, mapsLink, belgradeTime } from "@/lib/notify";
+import { sendEmail, belgradeTime } from "@/lib/notify";
+import { mapsLink } from "@/lib/maps";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const bad = (msg, status = 400) => NextResponse.json({ ok: false, error: msg }, { status });

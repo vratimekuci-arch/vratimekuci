@@ -1,4 +1,5 @@
 import { withoutTrunkZero } from "@/lib/validators";
+import { NOTIFY_ENABLED } from "@/lib/config";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -44,9 +45,10 @@ export default async function PetPage({ params }) {
         <Brand />
         <div className="scanwrap">
           <ScanCard pet={DEMO_PET} demo />
+          <ShareLocation demo />
           <ScanDemoNote />
         </div>
-        <ScanFooter />
+        <ScanFooter cta={false} />
       </div>
     );
   }
@@ -85,14 +87,23 @@ export default async function PetPage({ params }) {
     ? `${address.city}${address.municipality ? `, ${address.municipality}` : ""}, ${address.country}`
     : null;
 
+  const byEmail = NOTIFY_ENABLED && pet.notify_scan && pet.notify_email;
+  // Lokacija ide SMS-om samo na broj koji je vlasnik dozvolio da se vidi.
+  const smsTel = publicPet.phone1
+    ? `${publicPet.phone1_country}${publicPet.phone1}`
+    : publicPet.phone2 ? `${publicPet.phone2_country}${publicPet.phone2}` : null;
+
   return (
     <div>
       <Brand />
       <div className="scanwrap">
         <ScanCard pet={publicPet} place={place} />
-        {pet.notify_scan && pet.notify_email && (
-          <ShareLocation scanId={scanRow?.id} offerLocation={!isRoaming} />
-        )}
+        <ShareLocation
+          scanId={byEmail ? scanRow?.id : null}
+          offerLocation={!isRoaming}
+          tel={smsTel}
+          petName={pet.pet_name}
+        />
       </div>
       <ScanFooter />
     </div>

@@ -99,6 +99,7 @@ Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vr
 - Početna (`HomeClient.js`) ide ovim redom: hero sa mini telefonom "Ovo vidi nalazač" → traka → LostSection (bez/sa priveskom) → StepsSection → cena sa "Uštedi" → TrustBar → GuaranteeSection → Kako radi → Galerija → Pitanja → Kontakt → crni završni poziv.
 - Forma: na računaru `.orderlayout` (forma + žuti `.orderaside` sa strane); na telefonu kompaktan aside i lepljivo dugme "Poruči".
 - Forma ima tri celine: 1 Privezak, 2 Kontakt za nalazača, 3 Adresa za dostavu, pa pregled narudžbine sa cenom.
+- Veličina priveska: klizač je dobija iz širine ogrlice, a za alkicu kupac bira veličinu ljubimca (`orders.slot_size`: S = mala, M = standardna).
 - `owner_name` je puno ime za kurira; `/p/[slug]` prikazuje samo prvo ime. Početna nula u telefonu se skida (`withoutTrunkZero`).
 - Na telefonu je meni ☰ u `components/Nav.js`.
 - **Bez izmišljenih recenzija, brojača kupaca i lažne hitnosti.** Tvrdnje na sajtu moraju da odgovaraju stvarnim uslovima (pouzeće, besplatna zamena QR-a, bez pretplate).

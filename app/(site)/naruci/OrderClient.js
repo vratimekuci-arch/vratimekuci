@@ -24,6 +24,7 @@ const empty = {
   notifyScan: false,
   notifyEmail: "",
   slotWidthMm: "",
+  petSize: "", // "small" | "large", samo za alkicu
 };
 
 export default function OrderPage() {
@@ -48,6 +49,8 @@ export default function OrderPage() {
   const slotWidth = parseFloat(form.slotWidthMm);
   const strapMeasuresOk = form.attachmentType !== "strap" || (slotWidth >= 5 && slotWidth <= 100);
 
+  const petSizeOk = form.attachmentType !== "ring" || form.petSize !== "";
+
   const emailRef = useRef(null);
   const notifyEmailValid = isValidEmail(form.notifyEmail);
   const emailSuggestion = form.notifyScan && notifyEmailValid ? suggestEmail(form.notifyEmail) : null;
@@ -56,7 +59,7 @@ export default function OrderPage() {
   const canSubmit = form.petName.trim() && form.phone1.trim() &&
     form.ownerName.trim() && form.street.trim() && form.city.trim() && form.postal.trim() &&
     (form.courierSame || form.deliveryPhone.trim()) &&
-    strapMeasuresOk && notifyEmailOk;
+    strapMeasuresOk && petSizeOk && notifyEmailOk;
 
   const liveUrl = origin && slug ? `${origin}/p/${slug}` : "";
 
@@ -195,6 +198,26 @@ export default function OrderPage() {
             valid={strapMeasuresOk}
             tried={tried}
           />
+        )}
+
+        {form.attachmentType === "ring" && (
+          <div className="privacy collarWidth">
+            <h4>{t.petSizeTitle} *</h4>
+            <div className="widthChips sizeChips" role="group" aria-label={t.petSizeTitle}>
+              {[["small", t.petSizeSmall], ["large", t.petSizeLarge]].map(([v, label]) => (
+                <button
+                  key={v}
+                  type="button"
+                  className={`widthChip ${form.petSize === v ? "selected" : ""}`}
+                  aria-pressed={form.petSize === v}
+                  onClick={() => set("petSize", v)}
+                >
+                  <strong>{label}</strong>
+                </button>
+              ))}
+            </div>
+            {tried && !petSizeOk && <p className="slotNeed" role="alert">{t.petSizeNeed}</p>}
+          </div>
         )}
 
         <h3 className="formsub">{t.nameOnTagTitle}</h3>
@@ -351,6 +374,7 @@ export default function OrderPage() {
                 form.petName.trim(),
                 form.attachmentType === "strap" ? t.attachmentStrap : t.attachmentRing,
                 form.attachmentType === "strap" && strapMeasuresOk ? `${form.slotWidthMm} mm` : null,
+                form.attachmentType === "ring" && form.petSize ? (form.petSize === "small" ? t.petSizeSmall : t.petSizeLarge) : null,
                 form.showNameOnTag ? t.nameOnTagYes : t.nameOnTagNo,
               ].filter(Boolean).join(", ")}
             </span>

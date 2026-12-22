@@ -11,6 +11,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vratimekuci.com";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+// Isti nazivi kao promenljiva "velicina" u stampa/privezak.scad; starije narudžbine je nemaju.
+const ringSize = (o) => (o.attachment_type === "strap" ? null : { S: "mala", M: "standardna" }[o.slot_size]);
+
 export default async function AdminPage() {
   const db = supabaseAdmin();
 
@@ -99,6 +102,12 @@ export default async function AdminPage() {
                     <span style={{ fontSize: 11, opacity: 0.6 }}>
                       {o.show_name_on_tag === false ? "Samo QR" : "Sa imenom"}
                     </span>
+                    {ringSize(o) && (
+                      <>
+                        <br />
+                        <span style={{ fontSize: 11, opacity: 0.6 }}>Veličina: {ringSize(o)}</span>
+                      </>
+                    )}
                     {o.attachment_type === "strap" && o.slot_width_mm && (
                       <>
                         <br />
@@ -157,6 +166,7 @@ export default async function AdminPage() {
                         o.attachment_type === "strap" && o.slot_width_mm
                           ? `Širina ogrlice: ${o.slot_width_mm}mm`
                           : null,
+                        ringSize(o) ? `Veličina: ${ringSize(o)}` : null,
                         `Prikaz: ${o.show_name_on_tag === false ? "Samo QR" : "Sa imenom"}`,
                         `Cena: ${o.price} din`,
                       ].filter(Boolean).join("\n")}

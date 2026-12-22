@@ -14,7 +14,7 @@ async function handle(req) {
     street, city, municipality, postal, country,
     deliveryPhone, showAddressPublic,
     pageMode, attachmentType, showNameOnTag,
-    slotWidthMm, notifyScan, notifyEmail,
+    slotWidthMm, petSize, notifyScan, notifyEmail,
   } = body;
 
   const isRoaming = pageMode === "roaming";
@@ -30,6 +30,9 @@ async function handle(req) {
   }
   if (!ownerName?.trim() || !street?.trim() || !city?.trim() || !postal?.trim() || !deliveryPhone?.trim()) {
     return NextResponse.json({ error: "Nedostaju podaci potrebni kuriru" }, { status: 400 });
+  }
+  if (attachmentType !== "strap" && !["small", "large"].includes(petSize)) {
+    return NextResponse.json({ error: "Izaberi veličinu ljubimca." }, { status: 400 });
   }
 
   const db = supabaseAdmin();
@@ -99,7 +102,7 @@ async function handle(req) {
     shipping: SHIPPING,
     attachment_type: isStrap ? "strap" : "ring",
     show_name_on_tag: showNameOnTag !== false,
-    slot_size: isStrap ? "custom" : null,
+    slot_size: isStrap ? "custom" : petSize === "small" ? "S" : "M", // alkica: S = mala, M = standardna
     slot_width_mm: resolvedWidth,
   });
   if (orderErr) return NextResponse.json({ error: orderErr.message }, { status: 500 });

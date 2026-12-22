@@ -100,7 +100,7 @@ alter table orders add column if not exists attachment_type text default 'ring';
 alter table orders add column if not exists show_name_on_tag boolean default true;
 
 -- Dodatak: veličina proreza za traku (samo relevantno kad je attachment_type = 'strap')
--- slot_size: 'XS'|'S'|'M'|'L'|'XL'|'custom'. Kad je 'custom', širina/dužina u mm su upisane posebno.
+-- slot_size: klizač = 'custom', alkica = 'S' (mala) ili 'M' (standardna). Stare vrednosti: 'XS'|'S'|'M'|'L'|'XL'|'custom'. Kad je 'custom', širina/dužina u mm su upisane posebno.
 alter table orders add column if not exists slot_size text default 'M';
 alter table orders add column if not exists slot_width_mm integer;
 alter table orders add column if not exists slot_length_mm integer;

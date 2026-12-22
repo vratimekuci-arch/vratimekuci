@@ -28,8 +28,7 @@ function Drawing({ mm, label }) {
       <line x1="84" y1={top} x2="84" y2={bottom} stroke={RED} strokeWidth="2.5" markerStart="url(#cwArrow)" markerEnd="url(#cwArrow)" />
       <text x="72" y="81" textAnchor="end" fontSize="17" fontWeight="800" fill={RED}>{mm || "?"} mm</text>
       {/* privezak */}
-      <rect x="150" y="13" width="124" height="124" rx="16" fill={INK} />
-      <rect x="162" y="25" width="100" height="100" rx="8" fill="#ffd21f" />
+      <rect x="150" y="13" width="124" height="124" rx="16" fill="#ffd21f" stroke={INK} strokeWidth="2" />
       {[[172, 35], [228, 35], [172, 91]].map(([x, y]) => (
         <g key={`${x}-${y}`}>
           <rect x={x + 2} y={y + 2} width="20" height="20" fill="none" stroke={INK} strokeWidth="4" />

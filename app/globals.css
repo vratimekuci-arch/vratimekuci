@@ -320,6 +320,8 @@ input.invalid{ border-color:var(--red); background:#fff1ef; }
 .widthChip small{ font-size:13px; color:var(--muted); }
 .widthChip.selected small{ color:var(--ink); }
 .widthChip--other{ grid-column:1 / -1; min-height:48px; font-size:15px; font-weight:700; }
+.widthChips.sizeChips{ grid-template-columns:1fr 1fr; }
+.sizeChips .widthChip strong{ font-size:16px; line-height:1.25; }
 .widthOther{ margin:16px 0 0; }
 
 /* Privezak (pregled u formi) — crn sa žutim QR, kao pravi proizvod */

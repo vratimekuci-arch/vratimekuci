@@ -256,6 +256,18 @@ h1 em{ font-style:normal; background:var(--yellow); padding:0 .14em; border-radi
 .orderlayout .panel{ margin:0; order:1; }
 .orderaside{ order:2; position:sticky; top:96px; background:var(--yellow); border:2px solid var(--ink); border-radius:28px; padding:30px 24px; box-shadow:var(--shadow-lg); text-align:center; }
 .orderasideprice{ margin-top:22px; font-family:var(--head); font-weight:800; font-size:36px; }
+.orderasideprice small{ display:block; font-family:var(--body); font-size:13px; font-weight:600; line-height:1.35; margin-top:4px; }
+.orderlayout .panel .panelhead:first-child{ margin-top:0; padding-top:0; border-top:none; }
+.formnum{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; margin-right:10px; border-radius:50%; background:var(--ink); color:var(--yellow); font-size:17px; }
+.formsub{ font-size:17px; margin:22px 0 12px; }
+.noPhoneWarn{ margin:10px 0 0; padding:12px 14px; border:2px solid var(--red); border-radius:14px; background:#fff1ef; font-size:14px; font-weight:600; line-height:1.45; }
+.ordersummary{ margin-top:22px; }
+.ordersummary h3{ font-size:19px; margin:0 0 8px; }
+.ordersummary > div{ gap:16px; padding:5px 0; font-size:15px; }
+.ordersummary > div > span:last-child{ text-align:right; font-weight:600; overflow-wrap:anywhere; }
+.ordersummary .pricenow{ white-space:nowrap; font-size:22px; }
+.ordersummary .pricelabel{ flex-shrink:0; max-width:55%; }
+.shippingNote{ font-size:14.5px !important; font-weight:600; margin-top:10px !important; }
 .orderasideprice s{ font-size:18px; opacity:.5; margin-right:8px; }
 .orderasidenote{ margin:6px 0 0; font-size:13.5px; font-weight:600; }
 
@@ -400,7 +412,8 @@ input.invalid{ border-color:var(--red); background:#fff1ef; }
   .factIcon{ grid-row:1 / span 2; margin:0; }
   .pagesection{ padding-top:72px; }
   .panel{ border-radius:24px; box-shadow:var(--shadow); }
-  .grid2, .grid3{ grid-template-columns:1fr; gap:0; }
+  .grid2{ grid-template-columns:1fr; gap:0; }
+  .grid3{ grid-template-columns:1fr 1fr; gap:0 12px; }
   .tagoptions{ grid-template-columns:1fr; }
   .widthChips{ grid-template-columns:repeat(3,1fr); }
   .tagoptions--pair{ grid-template-columns:1fr 1fr; gap:10px; }

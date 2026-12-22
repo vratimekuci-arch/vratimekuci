@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { makeSlug } from "@/lib/slug";
 import { PROMO_PRICE, SHIPPING } from "@/lib/config";
-import { isValidEmail } from "@/lib/validators";
+import { isValidEmail, withoutTrunkZero } from "@/lib/validators";
 
 async function handle(req) {
   const body = await req.json();
@@ -28,7 +28,7 @@ async function handle(req) {
   if (!petName?.trim() || !phone1?.trim()) {
     return NextResponse.json({ error: "Nedostaje ime ljubimca ili telefon" }, { status: 400 });
   }
-  if (!street?.trim() || !city?.trim() || !postal?.trim() || !deliveryPhone?.trim()) {
+  if (!ownerName?.trim() || !street?.trim() || !city?.trim() || !postal?.trim() || !deliveryPhone?.trim()) {
     return NextResponse.json({ error: "Nedostaju podaci potrebni kuriru" }, { status: 400 });
   }
 
@@ -45,11 +45,11 @@ async function handle(req) {
       .insert({
         slug,
         pet_name: petName.trim(),
-        owner_name: ownerName?.trim() || null,
+        owner_name: ownerName.trim(),
         phone1_country: phone1Country || "+381",
-        phone1: phone1.trim(),
+        phone1: withoutTrunkZero(phone1Country, phone1.trim()),
         phone2_country: phone2Country || "+381",
-        phone2: phone2?.trim() || null,
+        phone2: withoutTrunkZero(phone2Country, phone2?.trim() || "") || null,
         notes: notes?.trim() || null,
         show_phone1: !!showPhone1,
         show_phone2: !!showPhone2,

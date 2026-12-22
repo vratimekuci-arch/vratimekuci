@@ -1,3 +1,4 @@
+import { withoutTrunkZero } from "@/lib/validators";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -71,12 +72,13 @@ export default async function PetPage({ params }) {
   // sve što se pošalje kao prop završi u HTML-u stranice.
   const publicPet = {
     pet_name: pet.pet_name,
-    owner_name: pet.owner_name,
+    // Puno ime služi samo kuriru; nalazač vidi samo prvo ime.
+    owner_name: isRoaming ? null : pet.owner_name?.trim().split(/\s+/)[0] || null,
     page_mode: isRoaming ? "roaming" : "contact",
     phone1_country: pet.show_phone1 ? pet.phone1_country : null,
-    phone1: pet.show_phone1 ? pet.phone1 : null,
+    phone1: pet.show_phone1 && pet.phone1 ? withoutTrunkZero(pet.phone1_country, pet.phone1) : null,
     phone2_country: !isRoaming && pet.show_phone2 ? pet.phone2_country : null,
-    phone2: !isRoaming && pet.show_phone2 ? pet.phone2 : null,
+    phone2: !isRoaming && pet.show_phone2 && pet.phone2 ? withoutTrunkZero(pet.phone2_country, pet.phone2) : null,
     notes: !isRoaming && pet.show_notes ? pet.notes : null,
   };
   const place = !isRoaming && address?.show_address_public

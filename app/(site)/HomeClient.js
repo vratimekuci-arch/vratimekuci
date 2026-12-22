@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { PROMO_PRICE, REGULAR_PRICE } from "@/lib/config";
+import { PROMO_PRICE, REGULAR_PRICE, SHIPPING } from "@/lib/config";
 import TrustBar from "@/components/TrustBar";
 import StepsSection from "@/components/sections/StepsSection";
 import LostSection from "@/components/sections/LostSection";
@@ -32,6 +32,7 @@ export default function Home() {
             <a href="/p/demo" className="ghost">{t.tryDemo}</a>
           </div>
           <span className="heroctaNote">{t.riskFreeNote}</span>
+          <span className="heroctaNote">{PROMO_PRICE} din {t.plusShipping.replace("{n}", SHIPPING)}</span>
           <Link href="/faq#cip" className="chipHookInline">
             🐾 <strong>{t.chipHookTitle}</strong> — {t.chipHookText} <span className="chipHookInlineArrow">{t.chipHookCta}</span>
           </Link>
@@ -66,6 +67,7 @@ export default function Home() {
         <span className="savebadge">{t.saveLabel.replace("{n}", REGULAR_PRICE - PROMO_PRICE)}</span>
         <h2>{t.priceHookTitle}</h2>
         <p>{t.priceHookText}</p>
+        <p className="shippingNote">{t.plusShipping.replace("{n}", SHIPPING)}</p>
       </div>
 
       <TrustBar />
@@ -82,6 +84,7 @@ export default function Home() {
           <h2>{t.finalCtaTitle}</h2>
           <p>{t.finalCtaText}</p>
           <p className="finalctaPrice"><s>{REGULAR_PRICE} RSD</s> <strong>{PROMO_PRICE} RSD</strong> <span className="savebadge">{t.saveLabel.replace("{n}", REGULAR_PRICE - PROMO_PRICE)}</span></p>
+          <p className="shippingNote">{t.plusShipping.replace("{n}", SHIPPING)}</p>
           <Link href="/naruci" className="primary finalctaBtn">
             {t.navOrder} — {PROMO_PRICE} RSD <ArrowRight size={18} />
           </Link>

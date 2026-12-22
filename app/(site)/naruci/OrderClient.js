@@ -2,10 +2,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
 import { COUNTRIES } from "@/lib/countries";
-import { lettersOnly, digitsOnly, isValidEmail, suggestEmail } from "@/lib/validators";
+import { lettersOnly, digitsOnly, withoutTrunkZero, isValidEmail, suggestEmail } from "@/lib/validators";
 import CollarWidth from "@/components/CollarWidth";
 import { makeSlug } from "@/lib/slug";
-import { REGULAR_PRICE, PROMO_PRICE, CONTACT_EMAIL } from "@/lib/config";
+import { REGULAR_PRICE, PROMO_PRICE, SHIPPING, CONTACT_EMAIL } from "@/lib/config";
 import TagIcon from "@/components/TagIcon";
 import QrImg from "@/components/QrImg";
 
@@ -15,9 +15,9 @@ const empty = {
   phone1Country: "+381", phone1: "",
   phone2Country: "+381", phone2: "",
   notes: "",
-  showPhone1: true, showPhone2: false, showNotes: true,
+  showPhone1: true, showPhone2: true, showNotes: true,
   street: "", city: "", municipality: "", postal: "", country: "Srbija",
-  deliveryPhone: "", showAddressPublic: false,
+  deliveryPhone: "", courierSame: true, showAddressPublic: false,
   pageMode: "contact",
   attachmentType: "ring",
   showNameOnTag: true,
@@ -54,7 +54,8 @@ export default function OrderPage() {
   const notifyEmailOk = !form.notifyScan || (notifyEmailValid && !emailSuggestion);
 
   const canSubmit = form.petName.trim() && form.phone1.trim() &&
-    form.street.trim() && form.city.trim() && form.postal.trim() && form.deliveryPhone.trim() &&
+    form.ownerName.trim() && form.street.trim() && form.city.trim() && form.postal.trim() &&
+    (form.courierSame || form.deliveryPhone.trim()) &&
     strapMeasuresOk && notifyEmailOk;
 
   const liveUrl = origin && slug ? `${origin}/p/${slug}` : "";
@@ -74,12 +75,15 @@ export default function OrderPage() {
       return;
     }
     setLoading(true);
+    const deliveryPhone = form.courierSame
+      ? form.phone1Country + withoutTrunkZero(form.phone1Country, form.phone1)
+      : form.deliveryPhone;
     setError("");
     try {
       const res = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, slug }),
+        body: JSON.stringify({ ...form, deliveryPhone, slug }),
       });
       const text = await res.text();
       let data = {};
@@ -150,117 +154,19 @@ export default function OrderPage() {
             </div>
           </div>
         </div>
-        <div className="orderasideprice"><s>{REGULAR_PRICE}</s>{PROMO_PRICE} RSD</div>
+        <div className="orderasideprice"><s>{REGULAR_PRICE}</s>{PROMO_PRICE} RSD<small>{t.plusShipping.replace("{n}", SHIPPING)}</small></div>
         <ul className="orderasidechecks">
           {t.guaranteePoints.map((x, i) => <li key={i}>✓ {x}</li>)}
         </ul>
       </aside>
 
       <div className="panel">
-        <div className="grid2">
-          <div className="field">
-            <label>{t.petName} *</label>
-            <input className={miss("petName")} value={form.petName} onChange={(e) => set("petName", lettersOnly(e.target.value))} />
-          </div>
-          <div className="field">
-            <label>{t.ownerName}</label>
-            <input autoComplete="name" value={form.ownerName} onChange={(e) => set("ownerName", lettersOnly(e.target.value))} />
-          </div>
-
-          <div className="field">
-            <label>{t.phone1} *</label>
-            <div className="phonefield">
-              <select value={form.phone1Country} onChange={(e) => set("phone1Country", e.target.value)}>
-                {COUNTRIES.map((c) => <option key={c.code} value={c.dial}>{c.dial} {c.code}</option>)}
-              </select>
-              <input className={miss("phone1")} type="tel" inputMode="numeric" autoComplete="tel-national" value={form.phone1} onChange={(e) => set("phone1", digitsOnly(e.target.value))} placeholder="6X XXX XXXX" />
-            </div>
-          </div>
-          <div className="field">
-            <label>{t.phone2}</label>
-            <div className="phonefield">
-              <select value={form.phone2Country} onChange={(e) => set("phone2Country", e.target.value)}>
-                {COUNTRIES.map((c) => <option key={c.code} value={c.dial}>{c.dial} {c.code}</option>)}
-              </select>
-              <input inputMode="numeric" value={form.phone2} onChange={(e) => set("phone2", digitsOnly(e.target.value))} />
-            </div>
-          </div>
-
-          <div className="field" style={{ gridColumn: "1 / -1" }}>
-            <label>{t.notes}</label>
-            <input value={form.notes} onChange={(e) => set("notes", e.target.value)} />
-          </div>
+        <div className="panelhead"><h2><span className="formnum">1</span>{t.formTag}</h2></div>
+        <div className="field">
+          <label>{t.petName} *</label>
+          <input className={miss("petName")} value={form.petName} onChange={(e) => set("petName", lettersOnly(e.target.value))} />
         </div>
-
-        <div className="panelhead" style={{ marginTop: 8 }}><h2 style={{ fontSize: 18 }}>{t.statusTitle}</h2></div>
-        <div className="tagoptions">
-          <button
-            type="button"
-            className={`tagoption ${form.pageMode === "contact" ? "selected" : ""}`}
-            onClick={() => setForm((f) => ({ ...f, pageMode: "contact", showPhone1: true }))}
-          >
-            <div className="tagoptionhead"><span>{t.statusLostTitle}</span></div>
-            <p>{t.statusLostDesc}</p>
-          </button>
-          <button
-            type="button"
-            className={`tagoption ${form.pageMode === "roaming" ? "selected" : ""}`}
-            onClick={() => setForm((f) => ({ ...f, pageMode: "roaming", showPhone1: false }))}
-          >
-            <div className="tagoptionhead"><span>{t.statusRoamingTitle}</span></div>
-            <p>{t.statusRoamingDesc}</p>
-          </button>
-        </div>
-
-        {form.pageMode === "contact" && (
-          <div className="privacy">
-            <h4>{t.privacyTitle}</h4>
-            <Toggle label={t.showPhone1} on={form.showPhone1} onClick={() => set("showPhone1", !form.showPhone1)} />
-            <Toggle label={t.showPhone2} on={form.showPhone2} onClick={() => set("showPhone2", !form.showPhone2)} />
-            <Toggle label={t.showNotes} on={form.showNotes} onClick={() => set("showNotes", !form.showNotes)} />
-          </div>
-        )}
-
-        {form.pageMode === "roaming" && (
-          <div className="privacy">
-            <h4>{t.roamingPhoneTitle}</h4>
-            <Toggle label={t.roamingPhoneToggle} on={form.showPhone1} onClick={() => set("showPhone1", !form.showPhone1)} />
-            <p className="roamingPhoneHint">{t.roamingPhoneHint}</p>
-          </div>
-        )}
-
-        <div className="panelhead" style={{ marginTop: 8 }}><h2 style={{ fontSize: 18 }}>{t.addressSectionTitle}</h2></div>
-        <div className="grid3">
-          <div className="field" style={{ gridColumn: "1 / -1" }}>
-            <label>{t.street} *</label>
-            <input className={miss("street")} autoComplete="street-address" value={form.street} onChange={(e) => set("street", e.target.value)} />
-          </div>
-          <div className="field">
-            <label>{t.city} *</label>
-            <input className={miss("city")} autoComplete="address-level2" value={form.city} onChange={(e) => set("city", lettersOnly(e.target.value))} />
-          </div>
-          <div className="field">
-            <label>{t.municipality}</label>
-            <input value={form.municipality} onChange={(e) => set("municipality", lettersOnly(e.target.value))} />
-          </div>
-          <div className="field">
-            <label>{t.postal} *</label>
-            <input className={miss("postal")} inputMode="numeric" autoComplete="postal-code" value={form.postal} onChange={(e) => set("postal", digitsOnly(e.target.value))} />
-          </div>
-          <div className="field">
-            <label>{t.country}</label>
-            <input autoComplete="country-name" value={form.country} onChange={(e) => set("country", lettersOnly(e.target.value))} />
-          </div>
-          <div className="field">
-            <label>{t.deliveryPhone} *</label>
-            <input className={miss("deliveryPhone")} type="tel" inputMode="numeric" autoComplete="tel-national" value={form.deliveryPhone} onChange={(e) => set("deliveryPhone", digitsOnly(e.target.value))} />
-          </div>
-        </div>
-        <div style={{ marginBottom: 20 }}>
-          <Toggle label={t.showAddress} on={form.showAddressPublic} onClick={() => set("showAddressPublic", !form.showAddressPublic)} />
-        </div>
-
-        <div className="panelhead" style={{ marginTop: 8 }}><h2 style={{ fontSize: 18 }}>{t.attachmentTitle}</h2></div>
+        <h3 className="formsub">{t.attachmentTitle}</h3>
         <div className="tagoptions tagoptions--pair">
           <button
             type="button"
@@ -291,7 +197,7 @@ export default function OrderPage() {
           />
         )}
 
-        <div className="panelhead" style={{ marginTop: 8 }}><h2 style={{ fontSize: 18 }}>{t.nameOnTagTitle}</h2></div>
+        <h3 className="formsub">{t.nameOnTagTitle}</h3>
         <div className="tagoptions tagoptions--pair">
           <button
             type="button"
@@ -313,12 +219,79 @@ export default function OrderPage() {
           </button>
         </div>
 
+        <div className="panelhead"><h2><span className="formnum">2</span>{t.formContact}</h2></div>
+        <div className="grid2">
+
+          <div className="field">
+            <label>{t.phone1} *</label>
+            <div className="phonefield">
+              <select value={form.phone1Country} onChange={(e) => set("phone1Country", e.target.value)}>
+                {COUNTRIES.map((c) => <option key={c.code} value={c.dial}>{c.dial} {c.code}</option>)}
+              </select>
+              <input className={miss("phone1")} type="tel" inputMode="numeric" autoComplete="tel-national" value={form.phone1} onChange={(e) => set("phone1", digitsOnly(e.target.value))} placeholder="6X XXX XXXX" />
+            </div>
+          </div>
+          <div className="field">
+            <label>{t.phone2}</label>
+            <div className="phonefield">
+              <select value={form.phone2Country} onChange={(e) => set("phone2Country", e.target.value)}>
+                {COUNTRIES.map((c) => <option key={c.code} value={c.dial}>{c.dial} {c.code}</option>)}
+              </select>
+              <input inputMode="numeric" value={form.phone2} onChange={(e) => set("phone2", digitsOnly(e.target.value))} />
+            </div>
+          </div>
+
+          <div className="field" style={{ gridColumn: "1 / -1" }}>
+            <label>{t.notes}</label>
+            <input value={form.notes} onChange={(e) => set("notes", e.target.value)} />
+          </div>
+        </div>
+
+        <h3 className="formsub">{t.statusTitle}</h3>
+        <div className="tagoptions">
+          <button
+            type="button"
+            className={`tagoption ${form.pageMode === "contact" ? "selected" : ""}`}
+            onClick={() => setForm((f) => ({ ...f, pageMode: "contact", showPhone1: true }))}
+          >
+            <div className="tagoptionhead"><span>{t.statusLostTitle}</span></div>
+            <p>{t.statusLostDesc}</p>
+          </button>
+          <button
+            type="button"
+            className={`tagoption ${form.pageMode === "roaming" ? "selected" : ""}`}
+            onClick={() => setForm((f) => ({ ...f, pageMode: "roaming", showPhone1: false }))}
+          >
+            <div className="tagoptionhead"><span>{t.statusRoamingTitle}</span></div>
+            <p>{t.statusRoamingDesc}</p>
+          </button>
+        </div>
+
+        {form.pageMode === "contact" && (
+          <div className="privacy">
+            <h4>{t.privacyTitle}</h4>
+            <Toggle label={t.showPhone1} on={form.showPhone1} onClick={() => set("showPhone1", !form.showPhone1)} />
+            {form.phone2 && <Toggle label={t.showPhone2} on={form.showPhone2} onClick={() => set("showPhone2", !form.showPhone2)} />}
+            <Toggle label={t.showNotes} on={form.showNotes} onClick={() => set("showNotes", !form.showNotes)} />
+            <Toggle label={t.showAddress} on={form.showAddressPublic} onClick={() => set("showAddressPublic", !form.showAddressPublic)} />
+            {!form.showPhone1 && !(form.showPhone2 && form.phone2) && <p className="noPhoneWarn" role="alert">⚠ {t.noPhoneWarn}</p>}
+          </div>
+        )}
+
+        {form.pageMode === "roaming" && (
+          <div className="privacy">
+            <h4>{t.roamingPhoneTitle}</h4>
+            <Toggle label={t.roamingPhoneToggle} on={form.showPhone1} onClick={() => set("showPhone1", !form.showPhone1)} />
+            <p className="roamingPhoneHint">{t.roamingPhoneHint}</p>
+          </div>
+        )}
+
         <div className="privacy">
           <h4>{t.notifyTitle}</h4>
           <Toggle label={t.notifyToggle} on={form.notifyScan} onClick={() => set("notifyScan", !form.notifyScan)} />
-          <p className="roamingPhoneHint">{t.notifyHint}</p>
           {form.notifyScan && (
             <div className="field" style={{ marginTop: 12 }}>
+              <p className="roamingPhoneHint" style={{ marginBottom: 12 }}>{t.notifyHint}</p>
               <label>{t.notifyEmailLabel}</label>
               <input ref={emailRef} type="email" inputMode="email" autoComplete="email" value={form.notifyEmail} onChange={(e) => set("notifyEmail", e.target.value.trim())} placeholder="ime@primer.com" />
               {form.notifyEmail && !notifyEmailValid && <p className="slotNeed">{t.notifyEmailInvalid}</p>}
@@ -332,14 +305,73 @@ export default function OrderPage() {
           )}
         </div>
 
-        <div className="pricebox">
+        <div className="panelhead"><h2><span className="formnum">3</span>{t.addressSectionTitle}</h2></div>
+        <div className="grid3">
+          <div className="field" style={{ gridColumn: "1 / -1" }}>
+            <label>{t.ownerName} *</label>
+            <input className={miss("ownerName")} autoComplete="name" value={form.ownerName} onChange={(e) => set("ownerName", lettersOnly(e.target.value))} />
+            <p className="roamingPhoneHint">{t.recipientHint}</p>
+          </div>
+          <div className="field" style={{ gridColumn: "1 / -1" }}>
+            <label>{t.street} *</label>
+            <input className={miss("street")} autoComplete="street-address" value={form.street} onChange={(e) => set("street", e.target.value)} />
+          </div>
+          <div className="field">
+            <label>{t.city} *</label>
+            <input className={miss("city")} autoComplete="address-level2" value={form.city} onChange={(e) => set("city", lettersOnly(e.target.value))} />
+          </div>
+          <div className="field">
+            <label>{t.municipality}</label>
+            <input value={form.municipality} onChange={(e) => set("municipality", lettersOnly(e.target.value))} />
+          </div>
+          <div className="field">
+            <label>{t.postal} *</label>
+            <input className={miss("postal")} inputMode="numeric" autoComplete="postal-code" value={form.postal} onChange={(e) => set("postal", digitsOnly(e.target.value))} />
+          </div>
+          <div className="field">
+            <label>{t.country}</label>
+            <input autoComplete="country-name" value={form.country} onChange={(e) => set("country", lettersOnly(e.target.value))} />
+          </div>
+        </div>
+        <Toggle label={t.courierSame} on={form.courierSame} onClick={() => set("courierSame", !form.courierSame)} />
+        {!form.courierSame && (
+          <div className="field" style={{ marginTop: 10 }}>
+            <label>{t.deliveryPhone} *</label>
+            <input className={miss("deliveryPhone")} type="tel" inputMode="numeric" autoComplete="tel-national" value={form.deliveryPhone} onChange={(e) => set("deliveryPhone", digitsOnly(e.target.value))} />
+          </div>
+        )}
+
+        {/* Pregled pre slanja: šta se šalje, gde i koliko ukupno košta */}
+        <div className="pricebox ordersummary">
+          <h3>{t.summaryTitle}</h3>
           <div>
-            <span className="pricelabel">{t.priceRegular}</span>
-            <span className="pricestrike">{REGULAR_PRICE} din</span>
+            <span className="pricelabel">{t.summaryTag}</span>
+            <span>
+              {[
+                form.petName.trim(),
+                form.attachmentType === "strap" ? t.attachmentStrap : t.attachmentRing,
+                form.attachmentType === "strap" && strapMeasuresOk ? `${form.slotWidthMm} mm` : null,
+                form.showNameOnTag ? t.nameOnTagYes : t.nameOnTagNo,
+              ].filter(Boolean).join(", ")}
+            </span>
+          </div>
+          {form.street.trim() && form.city.trim() && (
+            <div>
+              <span className="pricelabel">{t.summaryDelivery}</span>
+              <span>{[form.ownerName.trim(), form.street.trim(), `${form.postal} ${form.city}`.trim()].filter(Boolean).join(", ")}</span>
+            </div>
+          )}
+          <div>
+            <span className="pricelabel">{t.pricePromo}</span>
+            <span><s className="pricestrike">{REGULAR_PRICE}</s> {PROMO_PRICE} din</span>
+          </div>
+          <div>
+            <span className="pricelabel">{t.shippingLabel}</span>
+            <span>{t.approxPrice.replace("{n}", SHIPPING)}</span>
           </div>
           <div className="pricetotal">
-            <span className="pricelabel">{t.pricePromo}</span>
-            <span className="pricenow">{PROMO_PRICE} din</span>
+            <span className="pricelabel">{t.totalLabel}</span>
+            <span className="pricenow">{t.approxPrice.replace("{n}", PROMO_PRICE + SHIPPING)}</span>
           </div>
         </div>
 

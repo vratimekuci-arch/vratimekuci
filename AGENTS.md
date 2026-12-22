@@ -97,6 +97,8 @@ Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vr
 - CSS je u slojevima na kraju `globals.css` (v6 prodajni elementi, v7 telefon). Novi stilovi za telefon idu u `@media(max-width:640px)` ili `820px`.
 - Početna (`HomeClient.js`) ide ovim redom: hero sa mini telefonom "Ovo vidi nalazač" → traka → LostSection (bez/sa priveskom) → StepsSection → cena sa "Uštedi" → TrustBar → GuaranteeSection → Kako radi → Galerija → Pitanja → Kontakt → crni završni poziv.
 - Forma: na računaru `.orderlayout` (forma + žuti `.orderaside` sa strane); na telefonu kompaktan aside i lepljivo dugme "Poruči".
+- Forma ima tri celine: 1 Privezak, 2 Kontakt za nalazača, 3 Adresa za dostavu, pa pregled narudžbine sa ukupnom cenom.
+- `owner_name` je puno ime za kurira; `/p/[slug]` prikazuje samo prvo ime. Početna nula u telefonu se skida (`withoutTrunkZero`).
 - Na telefonu je meni ☰ u `components/Nav.js`.
 - **Bez izmišljenih recenzija, brojača kupaca i lažne hitnosti.** Tvrdnje na sajtu moraju da odgovaraju stvarnim uslovima (pouzeće, besplatna zamena QR-a, bez pretplate).
 - QR se pravi lokalno (`components/QrImg.js`, paket `qrcode`), nikad preko spoljnog servisa.
@@ -105,7 +107,7 @@ Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vr
 
 ## Poznato / ideje za dalje
 - Dodati prave fotografije u `public/images/gallery/` (1.jpg, 2.jpg, 3.jpg) i prave utiske kupaca kad postoje.
-- Dostavu naplaćuje kurir pri uručenju (piše u FAQ). Sajt prikazuje samo cenu priveska.
+- Dostavu naplaćuje kurir pri uručenju. Uz svaku glavnu cenu piše i okvirna dostava (`SHIPPING` u `lib/config.js`), a u formi i ukupan iznos.
 - Mejl obaveštenje sa lokacijom nema ograničenje učestalosti (ping ima 1 na 10 min) — može se dodati.
 - Mejl pri narudžbini se ne potvrđuje probnim mejlom (samo stroga provera formata + predlog za greške u kucanju).
 - SMS/Viber obaveštenja su namerno odbačena (plaća se po poruci); ostaje samo mejl.

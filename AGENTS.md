@@ -61,7 +61,8 @@ lib/
   slug.js                   generisanje slug-a za /p/[slug]
   supabase-admin.js         service-role klijent + isAdminEmail()
   supabase-server.js / supabase-browser.js   klijenti sa cookie sesijom
-middleware.js               štiti /admin* (osim /admin/login): mora prijava + email u ADMIN_EMAILS
+middleware.js               štiti /admin* (osim /admin/login): mora prijava + email u ADMIN_EMAILS;
+                            i preusmerava /P/ABC123 (QR je velikim slovima) na /p/abc123 — bez toga stranac posle skeniranja vidi srpski umesto svog jezika
 supabase_schema.sql         kompletna šema, idempotentna
 fix-schema-cache.sql        samo "notify pgrst, 'reload schema';" + kolone, za grešku "schema cache"
 stampa/privezak.scad       OpenSCAD skripta za STL priveska (nije deo sajta): lice nadole, žuto telo + crni QR (AMS), dve veličine

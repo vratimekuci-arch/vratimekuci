@@ -256,7 +256,6 @@ h1 em{ font-style:normal; background:var(--yellow); padding:0 .14em; border-radi
 .orderlayout .panel{ margin:0; order:1; }
 .orderaside{ order:2; position:sticky; top:96px; background:var(--yellow); border:2px solid var(--ink); border-radius:28px; padding:30px 24px; box-shadow:var(--shadow-lg); text-align:center; }
 .orderasideprice{ margin-top:22px; font-family:var(--head); font-weight:800; font-size:36px; }
-.orderasideprice small{ display:block; font-family:var(--body); font-size:13px; font-weight:600; line-height:1.35; margin-top:4px; }
 .orderlayout .panel .panelhead:first-child{ margin-top:0; padding-top:0; border-top:none; }
 .formnum{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; margin-right:10px; border-radius:50%; background:var(--ink); color:var(--yellow); font-size:17px; }
 .formsub{ font-size:17px; margin:22px 0 12px; }
@@ -267,7 +266,6 @@ h1 em{ font-style:normal; background:var(--yellow); padding:0 .14em; border-radi
 .ordersummary > div > span:last-child{ text-align:right; font-weight:600; overflow-wrap:anywhere; }
 .ordersummary .pricenow{ white-space:nowrap; font-size:22px; }
 .ordersummary .pricelabel{ flex-shrink:0; max-width:55%; }
-.shippingNote{ font-size:14.5px !important; font-weight:600; margin-top:10px !important; }
 .orderasideprice s{ font-size:18px; opacity:.5; margin-right:8px; }
 .orderasidenote{ margin:6px 0 0; font-size:13.5px; font-weight:600; }
 

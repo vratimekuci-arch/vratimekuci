@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Cpu, ScanLine } from "lucide-react";
-import { CONTACT_EMAIL, REGULAR_PRICE, PROMO_PRICE, SHIPPING } from "@/lib/config";
+import { CONTACT_EMAIL, REGULAR_PRICE, PROMO_PRICE } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 
 export default function Faq() {
@@ -44,7 +44,6 @@ export default function Faq() {
                       <span className="pricenow">{PROMO_PRICE} din</span>
                     </div>
                   </div>
-                  <p className="shippingNote">{t.plusShipping.replace("{n}", SHIPPING)}</p>
                   <p style={{ marginTop: 14 }}>{t.priceIncludesNote}</p>
                   <Link href="/naruci" className="primary" style={{ display: "inline-flex", textDecoration: "none", marginTop: 6 }}>
                     {t.navOrder} →

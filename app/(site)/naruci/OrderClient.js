@@ -5,7 +5,7 @@ import { COUNTRIES } from "@/lib/countries";
 import { lettersOnly, digitsOnly, withoutTrunkZero, isValidEmail, suggestEmail } from "@/lib/validators";
 import CollarWidth from "@/components/CollarWidth";
 import { makeSlug } from "@/lib/slug";
-import { REGULAR_PRICE, PROMO_PRICE, SHIPPING, CONTACT_EMAIL } from "@/lib/config";
+import { REGULAR_PRICE, PROMO_PRICE, CONTACT_EMAIL } from "@/lib/config";
 import TagIcon from "@/components/TagIcon";
 import QrImg from "@/components/QrImg";
 
@@ -154,7 +154,7 @@ export default function OrderPage() {
             </div>
           </div>
         </div>
-        <div className="orderasideprice"><s>{REGULAR_PRICE}</s>{PROMO_PRICE} RSD<small>{t.plusShipping.replace("{n}", SHIPPING)}</small></div>
+        <div className="orderasideprice"><s>{REGULAR_PRICE}</s>{PROMO_PRICE} RSD</div>
         <ul className="orderasidechecks">
           {t.guaranteePoints.map((x, i) => <li key={i}>✓ {x}</li>)}
         </ul>
@@ -341,7 +341,7 @@ export default function OrderPage() {
           </div>
         )}
 
-        {/* Pregled pre slanja: šta se šalje, gde i koliko ukupno košta */}
+        {/* Pregled pre slanja: šta se šalje, gde i po kojoj ceni */}
         <div className="pricebox ordersummary">
           <h3>{t.summaryTitle}</h3>
           <div>
@@ -361,17 +361,9 @@ export default function OrderPage() {
               <span>{[form.ownerName.trim(), form.street.trim(), `${form.postal} ${form.city}`.trim()].filter(Boolean).join(", ")}</span>
             </div>
           )}
-          <div>
-            <span className="pricelabel">{t.pricePromo}</span>
-            <span><s className="pricestrike">{REGULAR_PRICE}</s> {PROMO_PRICE} din</span>
-          </div>
-          <div>
-            <span className="pricelabel">{t.shippingLabel}</span>
-            <span>{t.approxPrice.replace("{n}", SHIPPING)}</span>
-          </div>
           <div className="pricetotal">
-            <span className="pricelabel">{t.totalLabel}</span>
-            <span className="pricenow">{t.approxPrice.replace("{n}", PROMO_PRICE + SHIPPING)}</span>
+            <span className="pricelabel">{t.pricePromo}</span>
+            <span><s className="pricestrike">{REGULAR_PRICE}</s> <span className="pricenow">{PROMO_PRICE} din</span> <span style={{ whiteSpace: "nowrap" }}>{t.plusShipping}</span></span>
           </div>
         </div>
 

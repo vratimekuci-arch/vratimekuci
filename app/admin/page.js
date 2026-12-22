@@ -153,6 +153,7 @@ export default async function AdminPage() {
                     <br />
                     <CopyButton
                       text={[
+                        `Link: ${SITE_URL}/p/${pet?.slug}`, // čita ga stampa/napravi-stl.command
                         `Ljubimac: ${pet?.pet_name}`,
                         pet?.notify_scan ? `Obaveštenja o skeniranju: ${pet.notify_email}` : null,
                         pet?.owner_name ? `Vlasnik: ${pet.owner_name}` : null,

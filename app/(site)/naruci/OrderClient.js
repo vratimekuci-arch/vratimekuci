@@ -2,8 +2,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
 import { COUNTRIES } from "@/lib/countries";
-import { lettersOnly, digitsOnly, decimalOnly, isValidEmail, suggestEmail } from "@/lib/validators";
-import CollarGuide from "@/components/CollarGuide";
+import { lettersOnly, digitsOnly, isValidEmail, suggestEmail } from "@/lib/validators";
+import CollarWidth from "@/components/CollarWidth";
 import { makeSlug } from "@/lib/slug";
 import { REGULAR_PRICE, PROMO_PRICE, CONTACT_EMAIL } from "@/lib/config";
 import TagIcon from "@/components/TagIcon";
@@ -44,7 +44,9 @@ export default function OrderPage() {
     setOrigin(window.location.origin);
   }, []);
 
-  const strapMeasuresOk = form.attachmentType !== "strap" || parseFloat(form.slotWidthMm) > 0;
+  // Isti opseg (5–100 mm) proverava i /api/create-order
+  const slotWidth = parseFloat(form.slotWidthMm);
+  const strapMeasuresOk = form.attachmentType !== "strap" || (slotWidth >= 5 && slotWidth <= 100);
 
   const emailRef = useRef(null);
   const notifyEmailValid = isValidEmail(form.notifyEmail);
@@ -281,19 +283,12 @@ export default function OrderPage() {
         </div>
 
         {form.attachmentType === "strap" && (
-          <div className="privacy">
-            <h4>{t.slotSizeTitle}</h4>
-            <p className="roamingPhoneHint" style={{ marginTop: 0, marginBottom: 14 }}>{t.slotSizeNote}</p>
-
-            <CollarGuide />
-
-            <div className="field" style={{ marginTop: 16, maxWidth: 260 }}>
-              <label><span className="measureBadge measureBadge--w">1</span> {t.slotWidthLabel} *</label>
-              <input inputMode="decimal" value={form.slotWidthMm} onChange={(e) => set("slotWidthMm", decimalOnly(e.target.value))} placeholder="25" />
-            </div>
-            <p className="roamingPhoneHint" style={{ marginBottom: 0 }}>{t.slotMeasureTip}</p>
-            {!strapMeasuresOk && <p className="slotNeed">{t.slotNeedMeasures}</p>}
-          </div>
+          <CollarWidth
+            value={form.slotWidthMm}
+            onChange={(v) => set("slotWidthMm", v)}
+            valid={strapMeasuresOk}
+            tried={tried}
+          />
         )}
 
         <div className="panelhead" style={{ marginTop: 8 }}><h2 style={{ fontSize: 18 }}>{t.nameOnTagTitle}</h2></div>

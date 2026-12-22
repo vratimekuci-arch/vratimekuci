@@ -298,12 +298,19 @@ input.invalid{ border-color:var(--red); background:#fff1ef; }
 .ordernote{ font-size:14px; color:var(--muted); margin-top:14px; }
 .ordernote a{ color:var(--ink); font-weight:700; }
 .error{ color:var(--red); font-size:14.5px; font-weight:600; margin:10px 0; }
-.measureBadge{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; font-size:12px; font-weight:800; vertical-align:middle; }
-.measureBadge--w{ background:var(--red); color:#fff; }
-.collarGuide{ background:#fff; border:2px solid var(--line); border-radius:18px; padding:14px; }
-.collarSvg{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto; }
-.collarLegend{ display:flex; flex-direction:column; gap:10px; margin:14px auto 0; max-width:460px; }
-.collarLegendRow{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; color:#4a443c; }
+.collarWidth h4{ font-family:var(--head); font-size:20px; text-transform:none; letter-spacing:-.01em; }
+.collarWidth > p:first-of-type{ margin:0 0 14px; }
+.collarSvg{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto 14px; background:#fff; border:2px solid var(--line); border-radius:18px; }
+.collarSvg rect{ transition:y .2s, height .2s; }
+.widthChips{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+.widthChip{ min-height:58px; padding:8px 4px; background:var(--surface); border:2px solid var(--line); border-radius:14px; cursor:pointer; color:var(--ink); font-family:var(--body); }
+.widthChip:hover{ border-color:var(--ink); }
+.widthChip.selected{ border-color:var(--ink); background:var(--yellow); box-shadow:3px 3px 0 var(--ink); }
+.widthChip strong{ display:block; font-family:var(--head); font-size:18px; }
+.widthChip small{ font-size:13px; color:var(--muted); }
+.widthChip.selected small{ color:var(--ink); }
+.widthChip--other{ grid-column:1 / -1; min-height:48px; font-size:15px; font-weight:700; }
+.widthOther{ margin:16px 0 0; }
 
 /* Privezak (pregled u formi) — crn sa žutim QR, kao pravi proizvod */
 .tagcard{ position:relative; width:230px; max-width:100%; margin:0 auto; padding-top:30px; }
@@ -395,6 +402,7 @@ input.invalid{ border-color:var(--red); background:#fff1ef; }
   .panel{ border-radius:24px; box-shadow:var(--shadow); }
   .grid2, .grid3{ grid-template-columns:1fr; gap:0; }
   .tagoptions{ grid-template-columns:1fr; }
+  .widthChips{ grid-template-columns:repeat(3,1fr); }
   .tagoptions--pair{ grid-template-columns:1fr 1fr; gap:10px; }
   .tagoptions--pair .tagoption{ padding:12px; }
   .tagoptions--pair .tagoptionhead{ font-size:15px; }

@@ -78,6 +78,7 @@ Tabele: `pets`, `owner_addresses`, `orders`, `scan_events`. RLS je uključen na 
 
 ## Konvencije (poštuj)
 - **Svaki novi tekst vidljiv korisniku ide u `lib/i18n.js` za SVIH 5 jezika** (sr, en, ru, zh, de). Nikad hardkodovan tekst u JSX-u.
+- Sajt je podrazumevano na srpskom; samo `/p/[slug]` prati jezik telefona. Ručno izabran jezik ima prednost (`LanguageProvider`).
 - Cene i kontakt email se menjaju samo u `lib/config.js`.
 - Validacija je **dvostruka**: u `OrderClient.js` (UX) i u `app/api/create-order/route.js` (bezbednost). Menjaš jedno → promeni i drugo.
 - Telefoni: država (`+381`) i broj se čuvaju odvojeno u formi; samo cifre (`digitsOnly`).

@@ -10,7 +10,8 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function login() {
+  async function login(e) {
+    e.preventDefault();
     setLoading(true);
     setError("");
     const supabase = supabaseBrowser();
@@ -25,21 +26,20 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="authbox">
+    <form className="authbox" onSubmit={login}>
       <div className="panelhead"><h2>Admin prijava</h2></div>
       <div className="field">
-        <label>Email</label>
-        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" />
+        <label htmlFor="email">Email</label>
+        <input id="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} type="email" />
       </div>
       <div className="field">
-        <label>Lozinka</label>
-        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password"
-          onKeyDown={(e) => e.key === "Enter" && login()} />
+        <label htmlFor="password">Lozinka</label>
+        <input id="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} type="password" />
       </div>
       {error && <div className="error">{error}</div>}
-      <button className="primary" onClick={login} disabled={loading} style={{ width: "100%", justifyContent: "center" }}>
+      <button className="primary" disabled={loading} style={{ width: "100%", justifyContent: "center" }}>
         {loading ? "..." : "Prijavi se"}
       </button>
-    </div>
+    </form>
   );
 }

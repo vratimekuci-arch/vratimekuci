@@ -15,7 +15,7 @@ export default function CopyButton({ text, label = "Kopiraj podatke", copiedLabe
   }
 
   return (
-    <button className="svglink" style={{ background: "none", border: "none", cursor: "pointer" }} onClick={copy}>
+    <button type="button" className="orderTool" onClick={copy}>
       {copied ? copiedLabel : label}
     </button>
   );

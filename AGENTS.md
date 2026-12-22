@@ -42,7 +42,7 @@ app/
     page.js + HomeClient.js   početna
     naruci/OrderClient.js     FORMA ZA NARUDŽBINU (najvažnija stranica, veliki client component)
     kako-radi, galerija, faq, kontakt, privacy, terms
-  admin/                    panel: page.js (lista narudžbina), login/, logout/, StatusSelect, CopyButton
+  admin/                    panel: page.js (čita bazu), OrdersView.js (tabovi po statusu + kartice), login/, logout/, StatusSelect, CopyButton
   p/[slug]/page.js          JAVNA stranica koja se otvara skeniranjem QR-a (slug "demo" je trajni demo, ne ide u bazu)
   api/
     create-order/route.js   POST: validira, upisuje pets + owner_addresses + orders

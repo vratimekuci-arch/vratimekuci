@@ -9,8 +9,7 @@ export default function StatusSelect({ orderId, current }) {
   const [pending, startTransition] = useTransition();
   const router = useRouter();
 
-  async function change(e) {
-    const value = e.target.value;
+  async function change(value) {
     const previous = status;
     setStatus(value);
     const res = await fetch(`/api/orders/${orderId}/status`, {
@@ -26,9 +25,14 @@ export default function StatusSelect({ orderId, current }) {
     startTransition(() => router.refresh());
   }
 
+  const next = ORDER_STATUSES[ORDER_STATUSES.indexOf(status) + 1];
+
   return (
-    <select value={status} onChange={change} style={{ width: "auto", opacity: pending ? 0.5 : 1 }}>
-      {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-    </select>
+    <div className="orderStatus" style={{ opacity: pending ? 0.5 : 1 }}>
+      <select aria-label="Status narudžbine" value={status} onChange={(e) => change(e.target.value)}>
+        {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+      </select>
+      {next && <button type="button" className="orderNext" disabled={pending} onClick={() => change(next)}>{next} →</button>}
+    </div>
   );
 }

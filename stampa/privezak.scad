@@ -14,7 +14,9 @@ debljina_priveska = 3.0;
 visina_reljefa    = 0.6;
 slot_debljina     = 4.0;          // koliko debela traka staje u prorez
 zazor             = 0.5;          // da traka lakše klizi
-tiha_zona         = 4.0;          // prazno oko QR koda, ne smanjuj
+qr                = 31.5;         // 25 kockica x 1.26 mm = po 3 linije dizne 0.4
+visina_slova      = 5.0;          // dugačka imena se sama smanjuju
+tiha_zona         = 3.0;          // prazno oko QR koda, ne smanjuj
 zid               = 4.0;          // materijal oko proreza
 ivica_imena       = 2.0;          // od imena do donje ivice
 zakosenje         = 0.4;          // oborene ivice, u koracima od 0.2 (visina sloja)
@@ -25,10 +27,9 @@ $fn               = 60;
 klizac = tip_priveska == 1;
 slot_v = slot_sirina + zazor;
 slot_d = slot_debljina + zazor;
-qr     = klizac ? max(30, slot_sirina * 0.95) : 30;
 
 // Širina slova je procenjena (0.9 visine), pa se dugačka imena smanjuju da stanu.
-tekst = min(qr * 0.15, (qr + 2 * tiha_zona - 2) / (max(1, len(ime_psa)) * 0.9));
+tekst = min(visina_slova, (qr + 2 * tiha_zona - 2) / (max(1, len(ime_psa)) * 0.9));
 // 1.6 = kvačica iznad slova (Ž) + rep ispod slova (g, j)
 donji_deo = prikazi_ime ? tiha_zona + tekst * 1.6 + ivica_imena : tiha_zona;
 
@@ -39,7 +40,7 @@ duzina  = klizac ? max(sadrzaj, slot_v + 2 * zid) : sadrzaj;
 qr_y    = sadrzaj / 2 - tiha_zona - qr / 2;
 tekst_y = -sadrzaj / 2 + ivica_imena + tekst * 0.3; // linija na kojoj stoje slova
 
-echo(str("Pločica: ", sirina, " x ", duzina, " mm, QR: ", qr, " mm"));
+echo(str("Pločica: ", sirina, " x ", duzina, " mm"));
 if (prikazi_ime && tekst < 3) echo("PAŽNJA: ime je dugačko, slova su sitna za štampu.");
 
 /* ===== 4. OBLIK ===== */

@@ -22,13 +22,13 @@ export async function GET(req, { params }) {
   // Bez "https://" — kraći tekst znači manje kockica.
   let text = `${site}/p/${slug}`;
   // VELIKA SLOVA: QR tada koristi "alphanumeric" režim koji je gušći od običnog teksta,
-  // pa 6-slovni slug staje u najmanji mogući QR (21x21, verzija 1). Stranica /p/[slug]
+  // pa 6-slovni slug staje u mali QR (25x25, verzija 2) i sa jakom ispravkom grešaka. Stranica /p/[slug]
   // zato slug poredi malim slovima. Domen je neosetljiv na velika slova.
   const upper = text.toUpperCase();
   if (/^[0-9A-Z $%*+\-./:]+$/.test(upper)) text = upper;
 
-  // Nivo ispravke grešaka "L" (najniži, ~7%) — najmanji mogući broj kockica.
-  const qr = QRCode.create(text, { errorCorrectionLevel: "L" });
+  // Nivo ispravke grešaka "Q" (~25%): privezak se grebe i prlja, a mora i tada da se čita.
+  const qr = QRCode.create(text, { errorCorrectionLevel: "Q" });
   const size = qr.modules.size;
   const get = (row, col) => qr.modules.get(row, col);
 

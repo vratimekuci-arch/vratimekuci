@@ -12,5 +12,5 @@ const IMAGES = {
 // tipu pričvršćivanja i da li se prikazuje ime.
 export default function TagIcon({ variant = "ring", showName = true }) {
   const src = IMAGES[`${variant}-${showName}`] || IMAGES["ring-true"];
-  return <Image src={src} alt="" className="tagIconImg" width={649} height={384} sizes="170px" />;
+  return <Image src={src} alt="" className="tagIconImg" width={624} height={400} sizes="170px" />;
 }

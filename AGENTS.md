@@ -93,7 +93,7 @@ Vlasnik otpremi fajlove na GitHub (Add file → Upload files, unutar foldera `vr
 
 ## Dizajn (v5+, decembar 2026) — poštuj pri svakoj izmeni frontenda
 - **Telefon je prioritet.** Svaku izmenu prvo proveri na 375 px, pa tek onda na računaru.
-- Svetla tema: krem podloga `--bg`, crni obrisi (2px `--ink`), žuta boja priveska `--yellow`, zeleno `--green` za "Pozovi", "tvrda" senka `--shadow` / `--shadow-lg`. Sve boje su promenljive u vrhu `app/globals.css`. Stara imena (`--brass`, `--panel`...) postoje samo radi kompatibilnosti.
+- Svetla tema: krem podloga `--bg`, crni obrisi (2px `--ink`), žuta boja priveska `--yellow` (privezak je žut, pa ide na tamnu ili svetlu podlogu, ne na žutu), zeleno `--green` za "Pozovi", "tvrda" senka `--shadow` / `--shadow-lg`. Sve boje su promenljive u vrhu `app/globals.css`. Stara imena (`--brass`, `--panel`...) postoje samo radi kompatibilnosti.
 - Fontovi idu preko `next/font` u `app/layout.js` (Inter + Bricolage Grotesque), ne preko CSS @import. Slike idu preko `next/image` (Vercel šalje WebP).
 - CSS je u slojevima na kraju `globals.css` (v6 prodajni elementi, v7 telefon). Novi stilovi za telefon idu u `@media(max-width:640px)` ili `820px`.
 - Početna (`HomeClient.js`) ide ovim redom: hero sa mini telefonom "Ovo vidi nalazač" → traka → LostSection (bez/sa priveskom) → StepsSection → cena sa "Uštedi" → TrustBar → GuaranteeSection → Kako radi → Galerija → Pitanja → Kontakt → crni završni poziv.

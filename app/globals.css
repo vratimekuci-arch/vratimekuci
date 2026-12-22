@@ -75,13 +75,13 @@ h1 em{ font-style:normal; background:var(--yellow); padding:0 .14em; border-radi
 .heroctaNote{ display:block; font-size:14px; color:var(--muted); margin-bottom:26px; }
 .heroctaNote::before{ content:"✓ "; color:var(--green); font-weight:800; }
 
-.productstage{ position:relative; aspect-ratio:1/1.02; background:var(--yellow); border:2px solid var(--ink); border-radius:36px; box-shadow:var(--shadow-lg); }
-.productstage::before{ content:""; position:absolute; inset:0; border-radius:34px; background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 55%); }
+.productstage{ position:relative; aspect-ratio:1/1.02; background:var(--ink); border:2px solid var(--ink); border-radius:36px; box-shadow:var(--shadow-lg); }
+.productstage::before{ content:""; position:absolute; inset:0; border-radius:34px; background:radial-gradient(circle at 38% 32%, rgba(255,210,31,.32), transparent 62%); }
 .prod{ position:absolute; height:auto; filter:drop-shadow(0 22px 22px rgba(0,0,0,.35)); }
 .prodA{ width:66%; left:5%; top:7%; transform:rotate(-8deg); animation:floatA 7s ease-in-out infinite; }
 .pricesticker{
   position:absolute; left:-22px; bottom:56px; width:108px; height:108px; border-radius:50%;
-  background:var(--ink); color:var(--yellow); display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--yellow); color:var(--ink); border:2px solid var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center;
   font-family:var(--head); font-weight:800; font-size:32px; line-height:1; transform:rotate(-12deg); box-shadow:4px 4px 0 rgba(0,0,0,.2);
 }
 .pricesticker small{ font-family:var(--body); font-size:11px; letter-spacing:.12em; margin-top:4px; }
@@ -175,7 +175,7 @@ h1 em{ font-style:normal; background:var(--yellow); padding:0 .14em; border-radi
 .spinGrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
 .spinStage{ perspective:800px; }
 .spinCard{ aspect-ratio:1; border-radius:22px; border:2px solid var(--ink); background:radial-gradient(circle at 50% 40%, #fff, var(--surface2)); display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:grab; touch-action:pan-y; }
-.spinStage:nth-child(odd) .spinCard{ background:radial-gradient(circle at 50% 40%, #ffe680, var(--yellow)); }
+.spinStage:nth-child(odd) .spinCard{ background:radial-gradient(circle at 50% 45%, #4a4020, var(--ink)); }
 .spinCard:active{ cursor:grabbing; }
 .spinCardImg{ width:86%; height:86%; object-fit:contain; transition:transform .12s ease-out; user-select:none; filter:drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
 .spinCardHint{ text-align:center; font-size:12px; color:var(--muted); margin:10px 0 2px; }
@@ -254,7 +254,7 @@ h1 em{ font-style:normal; background:var(--yellow); padding:0 .14em; border-radi
 /* ---------- Forma za narudžbinu ---------- */
 .orderlayout{ max-width:1240px; margin:0 auto; padding:0 clamp(14px,3vw,40px) 40px; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:32px; align-items:start; }
 .orderlayout .panel{ margin:0; order:1; }
-.orderaside{ order:2; position:sticky; top:96px; background:var(--yellow); border:2px solid var(--ink); border-radius:28px; padding:30px 24px; box-shadow:var(--shadow-lg); text-align:center; }
+.orderaside{ order:2; position:sticky; top:96px; background:var(--surface2); border:2px solid var(--ink); border-radius:28px; padding:30px 24px; box-shadow:var(--shadow-lg); text-align:center; }
 .orderasideprice{ margin-top:22px; font-family:var(--head); font-weight:800; font-size:36px; }
 .orderlayout .panel .panelhead:first-child{ margin-top:0; padding-top:0; border-top:none; }
 .formnum{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; margin-right:10px; border-radius:50%; background:var(--ink); color:var(--yellow); font-size:17px; }
@@ -325,9 +325,8 @@ input.invalid{ border-color:var(--red); background:#fff1ef; }
 /* Privezak (pregled u formi) — crn sa žutim QR, kao pravi proizvod */
 .tagcard{ position:relative; width:230px; max-width:100%; margin:0 auto; padding-top:30px; }
 .ring{ position:absolute; top:0; left:50%; transform:translateX(-50%); width:30px; height:30px; border-radius:50%; border:6px solid var(--ink); background:transparent; }
-.tag{ background:var(--ink); border-radius:26px; padding:20px 18px 18px; transform:rotate(-4deg); box-shadow:0 22px 34px rgba(0,0,0,.3); color:var(--yellow); }
-.tag .name{ font-family:var(--head); font-weight:800; font-size:24px; text-align:center; margin-bottom:12px; word-break:break-word; }
-.tag .qrbox{ background:var(--yellow); border-radius:14px; padding:10px; }
+.tag{ display:flex; flex-direction:column-reverse; background:var(--yellow); border:2px solid var(--ink); border-radius:26px; padding:14px 14px 16px; transform:rotate(-4deg); box-shadow:0 22px 34px rgba(0,0,0,.3); color:var(--ink); }
+.tag .name{ font-family:var(--head); font-weight:800; font-size:24px; text-align:center; margin-top:4px; word-break:break-word; }
 .tag .qrbox img{ display:block; width:100%; height:auto; border-radius:6px; mix-blend-mode:multiply; }
 .qrboxPlaceholder{ width:100%; padding-top:100%; }
 .orderdone{ display:flex; gap:40px; flex-wrap:wrap; align-items:center; }
@@ -549,8 +548,7 @@ html, body{ overflow-x:clip; }
   .orderaside .tagcard{ width:118px; padding-top:16px; grid-row:1 / span 2; }
   .orderaside .ring{ width:18px; height:18px; border-width:4px; }
   .orderaside .tag{ padding:10px 9px 9px; border-radius:16px; }
-  .orderaside .tag .name{ font-size:14px; margin-bottom:6px; }
-  .orderaside .tag .qrbox{ padding:5px; border-radius:9px; }
+  .orderaside .tag .name{ font-size:14px; }
   .orderasideprice{ margin:0; font-size:28px; }
   .orderasideprice s{ font-size:14px; display:block; margin:0; }
   .orderasidechecks{ margin:0; padding:0; border:none; gap:4px; }

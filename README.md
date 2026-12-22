@@ -1,5 +1,11 @@
 # Vrati Me Kući — uputstvo
 
+## NOVO — mejl kad stigne narudžbina
+1. Na https://resend.com dodaj domen `vratimekuci.com` i prepiši DNS zapise koje Resend prikaže tamo gde se vodi DNS domena.
+2. Kad je domen potvrđen, u Vercel → Environment Variables dodaj `RESEND_API_KEY` i `NOTIFY_FROM` (npr. `Vrati Me Kući <obavestenja@vratimekuci.com>`), pa uradi Redeploy.
+3. Mejl stiže na `CONTACT_EMAIL` iz `lib/config.js`. Za drugu adresu dodaj `ADMIN_NOTIFY_EMAIL`.
+4. Mejlovi o skeniranju ostaju isključeni (`NOTIFY_ENABLED = false`).
+
 ## NOVO — obaveštenje + lokacija kad neko skenira (opciono za kupca)
 1. Pokreni ponovo `supabase_schema.sql` (dodaje kolone za obaveštenja i lokaciju).
 2. Napravi nalog na https://resend.com, dodaj i potvrdi domen `vratimekuci.com` (DNS zapisi kod registra domena).

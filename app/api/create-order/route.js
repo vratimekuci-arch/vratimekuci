@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { makeSlug, SLUG } from "@/lib/slug";
 import { PROMO_PRICE, SHIPPING } from "@/lib/config";
+import { sendOrderEmail } from "@/lib/notify";
 import { isValidEmail, withoutTrunkZero } from "@/lib/validators";
 
 async function handle(req) {
@@ -117,6 +118,16 @@ async function handle(req) {
     slot_width_mm: resolvedWidth,
   });
   if (orderErr) return undo(orderErr.message);
+
+  // Narudžbina je već upisana: neuspelo slanje mejla se samo beleži i ne vraća grešku kupcu.
+  try {
+    await sendOrderEmail({
+      petName, isStrap, widthMm: resolvedWidth, petSize,
+      showName: showNameOnTag !== false, price: PROMO_PRICE,
+    });
+  } catch (e) {
+    console.error("Mejl o narudžbini nije poslat:", e?.name);
+  }
 
   return NextResponse.json({ slug });
 }

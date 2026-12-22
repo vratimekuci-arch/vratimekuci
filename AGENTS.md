@@ -29,8 +29,8 @@ npm run dev                         # http://localhost:3000
 | `SUPABASE_SERVICE_ROLE_KEY` | **tajni** ključ, pun pristup bazi, SAMO na serveru |
 | `ADMIN_EMAILS` | mejlovi (odvojeni zarezom) kojima je dozvoljen `/admin` |
 | `NEXT_PUBLIC_SITE_URL` | `https://vratimekuci.com` (sitemap, QR, meta) |
-| `RESEND_API_KEY`, `NOTIFY_FROM` | opciono: mejl obaveštenja o skeniranju |
-| `ADMIN_NOTIFY_EMAIL` | opciono: skrivena kopija svakog obaveštenja adminu |
+| `RESEND_API_KEY`, `NOTIFY_FROM` | opciono: slanje mejlova (nova narudžbina, skeniranje) preko Resend-a |
+| `ADMIN_NOTIFY_EMAIL` | opciono: adresa za mejl o novoj narudžbini (bez nje ide na `CONTACT_EMAIL`) i skrivena kopija obaveštenja o skeniranju |
 
 Nakon promene env promenljive u Vercelu obavezan je **Redeploy**. Bez Supabase promenljivih narudžbina puca sa 500.
 
@@ -45,7 +45,7 @@ app/
   admin/                    panel: page.js (lista narudžbina), login/, logout/, StatusSelect, CopyButton
   p/[slug]/page.js          JAVNA stranica koja se otvara skeniranjem QR-a (slug "demo" je trajni demo, ne ide u bazu)
   api/
-    create-order/route.js   POST: validira, upisuje pets + owner_addresses + orders
+    create-order/route.js   POST: validira, upisuje pets + owner_addresses + orders, pa šalje mejl prodavcu
     orders/[id]/status/     PATCH: admin menja status narudžbine
     qr/[slug]/route.js      GET: SVG QR (samo admin)
     scan/ping/route.js      POST: beleži skeniranje (scan_events) + mejl vlasniku (max 1 na 10 min)
@@ -56,7 +56,7 @@ lib/
   i18n.js                   SVI tekstovi, 5 jezika (sr, en, ru, zh, de) + LanguageProvider/useT
   validators.js             lettersOnly/digitsOnly/decimalOnly, isValidEmail, suggestEmail
   countries.js              pozivni brojevi
-  notify.js                 sendEmail (Resend), belgradeTime
+  notify.js                 sendEmail (Resend), sendOrderEmail, belgradeTime
   maps.js                   mapsLink (Google Maps link, server i klijent)
   slug.js                   generisanje slug-a za /p/[slug]
   supabase-admin.js         service-role klijent + isAdminEmail()
@@ -68,7 +68,7 @@ stampa/privezak.scad       OpenSCAD skripta za STL priveska (nije deo sajta): li
 ```
 
 ## Tok podataka
-1. **Narudžbina:** `OrderClient` → `POST /api/create-order` → server (service role) upisuje `pets` (javni profil, `slug`), `owner_addresses` (privatna adresa), `orders` (status, cena; `total` je generisana kolona = price + shipping).
+1. **Narudžbina:** `OrderClient` → `POST /api/create-order` → server (service role) upisuje `pets` (javni profil, `slug`), `owner_addresses` (privatna adresa), `orders` (status, cena; `total` je generisana kolona = price + shipping). Zatim mejl prodavcu (`sendOrderEmail`, bez telefona i adrese kupca); ne zavisi od `NOTIFY_ENABLED` i neuspeh nikad ne obara narudžbinu.
 2. **Admin:** `/admin` čita `orders → pets → owner_addresses` + `scan_events`, menja status, preuzima QR (`/api/qr/[slug]`).
 3. **Skeniranje:** `/p/[slug]` (server komponenta, javna) prikazuje samo ono što vlasnik dozvoljava (`show_phone1`, `show_phone2`, `show_notes`, `show_address_public`, `page_mode`). Nalazač dugmetom uzima GPS i dobija gotovu SMS poruku sa mapom za vlasnika. Kad je `NOTIFY_ENABLED = true` (`lib/config.js`; tek kad Resend radi) i vlasnik uključi `notify_scan`, umesto toga ide mejl: `/api/scan/ping` i `/api/scan/location`.
 

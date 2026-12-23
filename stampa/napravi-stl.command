@@ -49,7 +49,7 @@ function make3mf(tmp, parts, out) {
   const run = spawnSync(`${BAMBU}/MacOS/BambuStudio`, [
     "--load-settings", `${machine};${process_}`, "--load-filaments", filaments.join(";"),
     "--load-assemble-list", list, "--slice", "0", "--outputdir", tmp, "--export-3mf", "privezak.3mf",
-  ], { encoding: "utf8" });
+  ], { encoding: "utf8", cwd: tmp }); // Bambu ostavlja pomoćni fajl u tekućem folderu
   const resultFile = path.join(tmp, "result.json");
   const result = fs.existsSync(resultFile) ? readJson(resultFile) : null;
   if (run.status !== 0 || result?.return_code !== 0) throw new Error(`Bambu Studio: ${result?.error_string || run.error?.message || run.stderr}`);

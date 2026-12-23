@@ -1,5 +1,5 @@
 // Vrati Me Kući: privezak sa QR kodom. Sve mere su u milimetrima.
-// Štampa se LICEM NADOLE, bez potpore: žuto telo + crni QR u ravni sa površinom (AMS).
+// Štampa se LICEM NAGORE, bez potpore: žuto telo + crni QR u ravni sa površinom (AMS).
 
 /* ===== 1. MENJAŠ ZA SVAKU NARUDŽBINU ===== */
 naziv_fajla  = "awe3li-Crni.svg"; // SVG iz admin panela, u istom folderu kao skripta
@@ -77,7 +77,7 @@ module oblik() {
     }
 }
 
-// Ogledalo je namerno: lice je dole, na ploči štampača.
+// Ogledalo je namerno: model se crta licem nadole, pa se na kraju fajla okreće licem nagore.
 module crno_2d() {
     mirror([1, 0]) {
         // Offset razdvaja kockice koje se dodiruju samo uglom (inače STL ima grešku).
@@ -103,6 +103,8 @@ module zuto() {
         translate([0, 0, debljina - zakosenje + z]) linear_extrude(height = sloj) uvucen(z + sloj);
 }
 
-if (deo == 1) zuto();
-else if (deo == 2) crno();
-else rotate([0, 180, 0]) { color("gold") zuto(); color([0.1, 0.1, 0.1]) crno(); }
+// Licem nagore: proba 23.12.2026. je pokazala da je QR tako oštriji nego uz glatku ploču.
+translate([0, 0, debljina]) rotate([0, 180, 0]) {
+    if (deo != 2) color("gold") zuto();
+    if (deo != 1) color([0.1, 0.1, 0.1]) crno();
+}

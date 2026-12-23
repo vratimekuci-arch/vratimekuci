@@ -34,6 +34,7 @@ export default function Home() {
 
         <div className="productstage">
           <Image className="prod prodA" src="/images/tags/strap-name.png" alt="QR privezak za ljubimca" width={623} height={401} sizes="(max-width: 980px) 66vw, 400px" priority />
+          <Image className="prod prodB" src="/images/tags/ring-name.png" alt="" aria-hidden="true" width={624} height={400} sizes="(max-width: 980px) 56vw, 320px" priority />
           <div className="pricesticker"><s>{REGULAR_PRICE}</s>{PROMO_PRICE}<small>RSD</small></div>
           {/* mini telefon: šta vidi onaj ko skenira privezak */}
           <div className="heroPhone" aria-hidden="true">
@@ -83,7 +84,10 @@ export default function Home() {
           </Link>
           <p className="madeInSerbia">🇷🇸 {t.madeInSerbia}</p>
         </div>
-        <Image className="finalctaImg" src="/images/tags/ring-name.png" alt="" aria-hidden="true" width={624} height={400} sizes="(max-width: 980px) 200px, 320px" />
+        <div className="finalctaImgs" aria-hidden="true">
+          <Image src="/images/tags/strap-name.png" alt="" width={623} height={401} sizes="(max-width: 980px) 200px, 280px" />
+          <Image src="/images/tags/ring-name.png" alt="" width={624} height={400} sizes="(max-width: 980px) 200px, 280px" />
+        </div>
       </section>
     </div>
   );

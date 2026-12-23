@@ -31,7 +31,7 @@ export const dynamic = "force-dynamic";
 function Brand() {
   return (
     <div className="nav">
-      <a className="brand" href="/"><Image src="/logo.png" alt="Vrati Me Kući" className="brandlogo" width={48} height={53} priority /> Vrati Me Kući</a>
+      <a className="brand" href="/"><Image src="/logo.png" alt="Vrati Me Kući" className="brandlogo" width={40} height={53} priority /> Vrati Me Kući</a>
     </div>
   );
 }

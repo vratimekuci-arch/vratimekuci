@@ -6,7 +6,7 @@ export default function ScanFooter({ cta = true }) {
   const { t } = useI18n();
   return (
     <div className="scanFooter">
-      <Image src="/logo.png" alt="Vrati Me Kući" className="scanFooterLogo" width={40} height={44} />
+      <Image src="/logo.png" alt="Vrati Me Kući" className="scanFooterLogo" width={33} height={44} />
       <p>
         {t.scanMadeOn} <a href="/">vratimekuci.com</a>
       </p>

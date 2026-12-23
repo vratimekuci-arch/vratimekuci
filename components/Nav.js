@@ -24,7 +24,7 @@ export default function Nav() {
   return (
     <div className={`nav ${open ? "navopen" : ""}`}>
       <Link className="brand" href="/">
-        <Image src="/logo.png" alt="Vrati Me Kući" className="brandlogo" width={48} height={53} priority />
+        <Image src="/logo.png" alt="Vrati Me Kući" className="brandlogo" width={40} height={53} priority />
         Vrati Me Kući
       </Link>
       <nav className="navtabs" id="navtabs">

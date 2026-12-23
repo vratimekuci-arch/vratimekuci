@@ -30,6 +30,7 @@ npm run dev                         # http://localhost:3000
 | `ADMIN_EMAILS` | mejlovi (odvojeni zarezom) kojima je dozvoljen `/admin` |
 | `NEXT_PUBLIC_SITE_URL` | `https://vratimekuci.com` (sitemap, QR, meta) |
 | `RESEND_API_KEY`, `NOTIFY_FROM` | opciono: mejl obaveštenja o skeniranju |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | opciono: Telegram poruka adminu za svaku novu narudžbinu (token je **tajni**) |
 | `ADMIN_NOTIFY_EMAIL` | opciono: skrivena kopija svakog obaveštenja adminu |
 
 Nakon promene env promenljive u Vercelu obavezan je **Redeploy**. Bez Supabase promenljivih narudžbina puca sa 500.
@@ -45,7 +46,7 @@ app/
   admin/                    panel: page.js (čita bazu), OrdersView.js (tabovi po statusu + kartice), login/, logout/, StatusSelect, CopyButton
   p/[slug]/page.js          JAVNA stranica koja se otvara skeniranjem QR-a (slug "demo" je trajni demo, ne ide u bazu)
   api/
-    create-order/route.js   POST: validira, upisuje pets + owner_addresses + orders
+    create-order/route.js   POST: validira, upisuje pets + owner_addresses + orders, šalje Telegram adminu
     orders/[id]/status/     PATCH: admin menja status narudžbine
     qr/[slug]/route.js      GET: SVG QR (samo admin)
     scan/ping/route.js      POST: beleži skeniranje (scan_events) + mejl vlasniku (max 1 na 10 min)
@@ -56,7 +57,7 @@ lib/
   i18n.js                   SVI tekstovi, 5 jezika (sr, en, ru, zh, de) + LanguageProvider/useT
   validators.js             lettersOnly/digitsOnly/decimalOnly, isValidEmail, suggestEmail
   countries.js              pozivni brojevi
-  notify.js                 sendEmail (Resend), belgradeTime
+  notify.js                 sendEmail (Resend), sendTelegram (nova narudžbina), belgradeTime
   maps.js                   mapsLink (Google Maps link, server i klijent)
   qr-svg.mjs                SVG QR-a za štampu (koriste ga /api/qr i stampa/napravi-stl.command)
   slug.js                   generisanje slug-a za /p/[slug]

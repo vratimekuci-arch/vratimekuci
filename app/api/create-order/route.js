@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import { makeSlug, SLUG } from "@/lib/slug";
 import { PROMO_PRICE, SHIPPING } from "@/lib/config";
 import { isValidEmail, withoutTrunkZero } from "@/lib/validators";
+import { sendTelegram } from "@/lib/notify";
 
 async function handle(req) {
   const body = await req.json();
@@ -117,6 +118,10 @@ async function handle(req) {
     slot_width_mm: resolvedWidth,
   });
   if (orderErr) return undo(orderErr.message);
+
+  // Bez adrese i telefona kupca: ti podaci ostaju samo u panelu.
+  const tag = isStrap ? `traka za navlačenje, ${resolvedWidth} mm` : `alkica, ${petSize === "small" ? "mala" : "standardna"}`;
+  await sendTelegram(`Nova narudžbina: ${petName.trim()}\nPrivezak: ${tag}\n${process.env.NEXT_PUBLIC_SITE_URL || "https://vratimekuci.com"}/admin`);
 
   return NextResponse.json({ slug });
 }

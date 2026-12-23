@@ -66,7 +66,7 @@ middleware.js               štiti /admin* (osim /admin/login): mora prijava + e
 supabase_schema.sql         kompletna šema, idempotentna
 fix-schema-cache.sql        samo "notify pgrst, 'reload schema';" + kolone, za grešku "schema cache"
 stampa/privezak.scad       OpenSCAD skripta za STL priveska (nije deo sajta): lice nadole, žuto telo + crni QR (AMS), dve veličine
-stampa/napravi-stl.command  dupli klik na Macu: čita "Kopiraj podatke" iz panela, pravi QR i oba STL-a u stampa/gotovo/ (nije u gitu)
+stampa/napravi-stl.command  dupli klik na Macu: čita "Kopiraj podatke" iz panela, pravi jedan dvobojni 3MF u stampa/gotovo/ (nije u gitu) i otvara ga u Bambu Studiju
 ```
 
 ## Tok podataka
